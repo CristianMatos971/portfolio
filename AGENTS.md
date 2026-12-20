@@ -52,7 +52,7 @@ Other commands:
 - One logical change per commit: spec, test, and code of one change belong together; unrelated clean-ups go in their own commit.
 - Branches are named `<type>/<short-slug>`, for example `feat/projects-gallery`. Never force-push a shared branch.
 - Agents commit only when asked (running the `implement` skill counts) and add no tool footers or co-author trailers for themselves: the person who commits owns the change.
-- Local hooks: `git config core.hooksPath tools/hooks` runs `commit-msg` (`node tools/check-commits.js --file "$1"`) on every commit and `pre-push` (`npm run check`, `npm run lint`, `npm run build`) before every push.
+- Local hooks: `git config core.hooksPath tools/hooks` runs `commit-msg` (`node tools/check-commits.js --file "$1"`) on every commit and `pre-push` (`npm run check`, `npm run lint`) before every push.
 
 ## Workflow and where artefacts go
 
