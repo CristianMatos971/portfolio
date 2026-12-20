@@ -7,8 +7,15 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "format": "prettier --write .",
+    "format": "prettier --ignore-path .gitignore --write . '!package-lock.json'",
     "preview": "vite preview"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "plugins": [
+      "prettier-plugin-tailwindcss"
+    ]
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
