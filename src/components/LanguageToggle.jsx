@@ -9,16 +9,12 @@ export function LanguageToggle() {
       type="button"
       onClick={toggleLang}
       aria-label={t.common.language.switchLabel}
-      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-3.5 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-700 hover:bg-slate-800 hover:text-slate-100"
+      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-muted transition-colors hover:bg-surface-hover hover:text-ink"
     >
-      <Languages className="h-4 w-4 text-sky-400" />
-      <span className={lang === 'pt' ? 'text-white' : 'text-slate-500'}>
-        PT
-      </span>
-      <span className="text-slate-600">/</span>
-      <span className={lang === 'en' ? 'text-white' : 'text-slate-500'}>
-        EN
-      </span>
+      <Languages className="h-4 w-4 text-brand" />
+      <span className={lang === 'pt' ? 'text-ink' : 'text-muted'}>PT</span>
+      <span className="text-line">/</span>
+      <span className={lang === 'en' ? 'text-ink' : 'text-muted'}>EN</span>
     </button>
   )
 }

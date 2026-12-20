@@ -3,16 +3,18 @@ import { motion } from 'motion/react'
 import { FaGithub } from 'react-icons/fa6'
 import { Route, Routes } from 'react-router-dom'
 import { LanguageToggle } from './components/LanguageToggle'
+import { ThemeToggle } from './components/ThemeToggle'
 import { useLanguage } from './context/languageContext'
 
 function Home() {
   const { t } = useLanguage()
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-slate-950 px-6 text-slate-100">
+    <main className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-6 text-ink transition-colors">
       <title>{t.home.meta.title}</title>
 
-      <div className="absolute top-6 right-6">
+      <div className="absolute top-6 right-6 flex items-center gap-2">
+        <ThemeToggle />
         <LanguageToggle />
       </div>
 
@@ -22,16 +24,16 @@ function Home() {
         transition={{ duration: 0.4 }}
         className="max-w-lg text-center"
       >
-        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 text-sky-400">
+        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-surface text-brand">
           <FolderGit2 className="h-7 w-7" />
         </div>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {t.home.title}
         </h1>
-        <p className="mt-3 text-slate-400">{t.home.description}</p>
+        <p className="mt-3 text-muted">{t.home.description}</p>
         <div className="mt-6 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-            <FaGithub className="h-4 w-4" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm text-muted">
+            <FaGithub className="h-4 w-4 text-ink" />
             {t.home.badge}
           </span>
         </div>

@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfólio</title>
+    <script>
+      try {
+        const theme = localStorage.getItem('portfolio-theme')
+        if (theme !== 'light') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
