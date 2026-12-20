@@ -1,0 +1,6 @@
+#!/bin/sh
+# Enable with: git config core.hooksPath tools/hooks
+if ! command -v node >/dev/null 2>&1 && [ -s "$HOME/.nvm/nvm.sh" ]; then
+  . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1
+fi
+exec node "$(git rev-parse --show-toplevel)/tools/check-commits.js" --file "$1"
