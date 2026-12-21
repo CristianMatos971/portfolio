@@ -43,11 +43,11 @@ export function LinksEditor({
   }
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {links.length === 0 ? (
         <p className="text-muted text-xs">{copy.emptyHint}</p>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {links.map((link, index) => {
             const labelErrorCode = errors[`links.${index}.label.pt`]
             const urlErrorCode = errors[`links.${index}.url`]
@@ -55,46 +55,30 @@ export function LinksEditor({
             return (
               <div
                 key={index}
-                className="border-line bg-canvas/40 space-y-2 rounded-md border p-2.5"
+                className="border-line bg-canvas/40 grid gap-2 rounded-md border p-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto] sm:items-start"
               >
-                <div className="flex items-start gap-2">
-                  <Field
-                    label={`${copy.labelField} (${contentLocale.toUpperCase()})`}
-                    htmlFor={`link-${index}-label-${contentLocale}`}
-                    required={contentLocale === 'pt'}
-                    error={
-                      labelErrorCode
-                        ? validationCopy[labelErrorCode]
-                        : undefined
+                <Field
+                  label={`${copy.labelField} (${contentLocale.toUpperCase()})`}
+                  htmlFor={`link-${index}-label-${contentLocale}`}
+                  required={contentLocale === 'pt'}
+                  error={
+                    labelErrorCode ? validationCopy[labelErrorCode] : undefined
+                  }
+                >
+                  <Input
+                    id={`link-${index}-label-${contentLocale}`}
+                    value={link.label?.[contentLocale] ?? ''}
+                    onChange={(event) =>
+                      handleLabelChange(index, event.target.value)
                     }
-                    className="min-w-0 flex-1"
-                  >
-                    <Input
-                      id={`link-${index}-label-${contentLocale}`}
-                      value={link.label?.[contentLocale] ?? ''}
-                      onChange={(event) =>
-                        handleLabelChange(index, event.target.value)
-                      }
-                      placeholder={
-                        contentLocale === 'pt'
-                          ? copy.labelPlaceholderPt
-                          : copy.labelPlaceholderEn
-                      }
-                      invalid={Boolean(labelErrorCode)}
-                    />
-                  </Field>
-
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => handleRemove(index)}
-                    aria-label={copy.removeAction}
-                    title={copy.removeAction}
-                    className="mt-5.5 h-9 w-8 shrink-0 px-0"
-                  >
-                    <Trash2 className="text-danger h-3.5 w-3.5" />
-                  </Button>
-                </div>
+                    placeholder={
+                      contentLocale === 'pt'
+                        ? copy.labelPlaceholderPt
+                        : copy.labelPlaceholderEn
+                    }
+                    invalid={Boolean(labelErrorCode)}
+                  />
+                </Field>
 
                 <Field
                   label={copy.urlField}
@@ -116,6 +100,17 @@ export function LinksEditor({
                     className="font-mono text-xs"
                   />
                 </Field>
+
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  onClick={() => handleRemove(index)}
+                  aria-label={copy.removeAction}
+                  title={copy.removeAction}
+                  className="h-9 w-8 shrink-0 px-0 sm:mt-5"
+                >
+                  <Trash2 className="text-danger h-3.5 w-3.5" />
+                </Button>
               </div>
             )
           })}

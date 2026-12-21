@@ -38,14 +38,14 @@ export function ImageField({
   }
 
   return (
-    <div className="border-line bg-canvas/40 rounded-md border p-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="border-line bg-surface flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded border">
+    <div className="border-line bg-canvas/40 rounded-md border p-2.5">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start">
+        <div className="border-line bg-surface flex h-12 w-20 shrink-0 items-center justify-center overflow-hidden rounded border sm:mt-4.5">
           {!showPreview ? (
-            <ImageIcon className="text-muted/40 h-5 w-5" />
+            <ImageIcon className="text-muted/40 h-4 w-4" />
           ) : isMissingFile ? (
             <ImageOff
-              className="text-warning h-5 w-5"
+              className="text-warning h-4 w-4"
               title={copy.missingFileWarning}
             />
           ) : (
@@ -63,8 +63,8 @@ export function ImageField({
           )}
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="grid gap-2.5 sm:grid-cols-12">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="grid gap-2 sm:grid-cols-12">
             <div className="sm:col-span-6">
               <Field
                 label={
@@ -121,7 +121,7 @@ export function ImageField({
                   onClick={onRemove}
                   aria-label={removeLabel ?? copy.removeImage}
                   title={removeLabel ?? copy.removeImage}
-                  className="mt-5.5 h-9 w-9 shrink-0 px-0"
+                  className="mt-5 h-9 w-8 shrink-0 px-0"
                 >
                   <Trash2 className="text-danger h-4 w-4" />
                 </Button>

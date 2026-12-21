@@ -12,7 +12,7 @@ export function Field({
   children,
 }) {
   return (
-    <div className={cx('space-y-1.5', className)}>
+    <div className={cx('space-y-1', className)}>
       {(label || action) && (
         <div className="flex items-center justify-between gap-2">
           {label && (

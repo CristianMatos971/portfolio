@@ -15,7 +15,7 @@ export function Card({
       className={cx('border-line bg-surface rounded-lg border', className)}
     >
       {hasHeader && (
-        <div className="border-line bg-canvas/30 flex flex-wrap items-center justify-between gap-3 rounded-t-[7px] border-b px-4 py-2.5">
+        <div className="border-line bg-canvas/30 flex flex-wrap items-center justify-between gap-2.5 rounded-t-[7px] border-b px-3.5 py-2">
           <div>
             {title && (
               <h2 className="text-ink text-xs font-semibold tracking-wide uppercase">
@@ -29,7 +29,7 @@ export function Card({
           {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>
       )}
-      <div className={cx('p-4', bodyClassName)}>{children}</div>
+      <div className={cx('p-3.5', bodyClassName)}>{children}</div>
     </section>
   )
 }

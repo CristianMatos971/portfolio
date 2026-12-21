@@ -106,7 +106,7 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
         {hasUnexportedChanges && (
           <div className="border-warning/40 bg-warning/10 text-warning flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5">
             <div className="flex items-center gap-2 text-xs">

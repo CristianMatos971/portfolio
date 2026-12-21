@@ -195,8 +195,8 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
       : `${copy.editTitle}: ${draft.title.pt || draft.id}`
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="border-line bg-surface/95 sticky top-14 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 backdrop-blur-xs">
+    <form onSubmit={handleSubmit} noValidate className="space-y-3">
+      <div className="border-line bg-surface/95 sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2.5 rounded-lg border px-3.5 py-2 backdrop-blur-xs">
         <div className="flex min-w-0 items-center gap-2.5">
           <Button variant="ghost" size="sm" onClick={onCancel}>
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -297,11 +297,11 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
         </div>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
+      <div className="grid items-start gap-3 lg:grid-cols-12">
+        <div className="space-y-3 lg:col-span-7">
           <Card title={copy.sections.localizedCopy}>
-            <div className="space-y-3.5">
-              <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="space-y-2.5">
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 <Field
                   label={`${fieldsCopy.title.label} (${contentLocale.toUpperCase()})`}
                   htmlFor={`project-title-${contentLocale}`}
@@ -375,7 +375,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
               >
                 <Textarea
                   id={`project-description-${contentLocale}`}
-                  rows={6}
+                  rows={4}
                   value={draft.description[contentLocale]}
                   onChange={(event) => {
                     clearFieldError(`description.${contentLocale}`)
@@ -434,8 +434,8 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
               </div>
             }
           >
-            <div className="space-y-4">
-              <div className="space-y-2">
+            <div className="space-y-3">
+              <div className="space-y-1.5">
                 <span className="text-ink block text-xs font-medium">
                   {fieldsCopy.cover.label}
                 </span>
@@ -476,7 +476,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
                 )}
               </div>
 
-              <div className="border-line space-y-2 border-t pt-3.5">
+              <div className="border-line space-y-1.5 border-t pt-2.5">
                 <span className="text-ink block text-xs font-medium">
                   {fieldsCopy.gallery.label} ({draft.images.gallery.length})
                 </span>
@@ -485,7 +485,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
                     {fieldsCopy.gallery.emptyHint}
                   </p>
                 ) : (
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     {draft.images.gallery.map((item, index) => (
                       <ImageField
                         key={index}
@@ -509,9 +509,9 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
           </Card>
         </div>
 
-        <div className="space-y-4 lg:col-span-4">
+        <div className="space-y-3 lg:col-span-5">
           <Card title={copy.sections.identity}>
-            <div className="space-y-3.5">
+            <div className="space-y-2.5">
               <Field
                 label={fieldsCopy.id.label}
                 htmlFor="project-id"
@@ -553,7 +553,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <Field
                   label={fieldsCopy.category.label}
                   htmlFor="project-category"
@@ -597,7 +597,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-[92px_1fr] gap-3">
+              <div className="grid grid-cols-[88px_1fr] gap-2.5">
                 <Field
                   label={fieldsCopy.order.label}
                   htmlFor="project-order"
