@@ -11,6 +11,9 @@
   --ink: #0f172a;
   --muted: #475569;
   --brand: #0369a1;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #be123c;
 }
 
 .dark {
@@ -22,6 +25,9 @@
   --ink: #f1f5f9;
   --muted: #94a3b8;
   --brand: #38bdf8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
 }
 
 @theme inline {
@@ -32,6 +38,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
 }
 
 @layer base {
