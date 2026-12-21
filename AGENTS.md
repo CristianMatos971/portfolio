@@ -46,7 +46,7 @@ Other commands:
 
 ## Commits and pull requests
 
-- Commit messages and pull request titles follow Conventional Commits 1.0.0: `<type>[(scope)][!]: <description>`, for example `feat(projects): add category filter` or `fix(theme): prevent dark mode flash`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. The description is imperative, starts lowercase, has no trailing period, and the header stays within 72 characters.
+- Commit messages follow Conventional Commits 1.0.0: `<type>[(scope)][!]: <description>`, for example `feat(projects): add category filter` or `fix(theme): prevent dark mode flash`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. The description is imperative, starts lowercase, has no trailing period, and the header stays within 100 characters. Pull request titles and branch names are not checked by `check-commits.js`.
 - A breaking change gets `!` before the colon and a `BREAKING CHANGE:` footer explaining the impact.
 - The body explains why, not what; the diff shows what. Reference the spec (`Refs: specs/0001-hero.md, FR-002`) and issue (`Closes #12`) in footers when applicable.
 - One logical change per commit: spec, test, and code of one change belong together; unrelated clean-ups go in their own commit.

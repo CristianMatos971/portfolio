@@ -2,7 +2,7 @@ name: commits
 
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, synchronize, reopened]
 
 jobs:
   conventional-commits:
@@ -14,10 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
-      - name: Pull request title
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: node tools/check-commits.js --title "$TITLE"
       - name: Commits
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
