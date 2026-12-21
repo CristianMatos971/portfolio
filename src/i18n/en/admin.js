@@ -90,8 +90,10 @@ export default {
       },
       description: {
         label: 'Description (Markdown)',
-        placeholderPt: '## Visão geral\nDescreva o contexto, desafios e resultados...',
-        placeholderEn: '## Overview\nDescribe the context, challenges, and outcomes...',
+        placeholderPt:
+          '## Visão geral\nDescreva o contexto, desafios e resultados...',
+        placeholderEn:
+          '## Overview\nDescribe the context, challenges, and outcomes...',
         hint: 'Supports Markdown formatting (headings, lists, emphasis, and links).',
       },
       cover: {

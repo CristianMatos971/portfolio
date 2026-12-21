@@ -18,10 +18,10 @@ export function Field({
           {label && (
             <label
               htmlFor={htmlFor}
-              className="text-xs font-medium tracking-wide text-ink"
+              className="text-ink text-xs font-medium tracking-wide"
             >
               {label}
-              {required && <span className="ml-1 text-danger">*</span>}
+              {required && <span className="text-danger ml-1">*</span>}
             </label>
           )}
           {action}
@@ -29,13 +29,13 @@ export function Field({
       )}
       {children}
       {error ? (
-        <p className="text-xs text-danger" role="alert">
+        <p className="text-danger text-xs" role="alert">
           {error}
         </p>
       ) : warning ? (
-        <p className="text-xs text-warning">{warning}</p>
+        <p className="text-warning text-xs">{warning}</p>
       ) : hint ? (
-        <p className="text-xs text-muted">{hint}</p>
+        <p className="text-muted text-xs">{hint}</p>
       ) : null}
     </div>
   )

@@ -90,8 +90,10 @@ export default {
       },
       description: {
         label: 'Descrição (Markdown)',
-        placeholderPt: '## Visão geral\nDescreva o contexto, desafios e resultados...',
-        placeholderEn: '## Overview\nDescribe the context, challenges, and outcomes...',
+        placeholderPt:
+          '## Visão geral\nDescreva o contexto, desafios e resultados...',
+        placeholderEn:
+          '## Overview\nDescribe the context, challenges, and outcomes...',
         hint: 'Aceita formatação Markdown (títulos, listas, ênfase e links).',
       },
       cover: {
@@ -125,7 +127,8 @@ export default {
       },
       links: {
         addAction: 'Adicionar link externo',
-        emptyHint: 'Adicione links como repositório GitHub, demo ao vivo ou itch.io.',
+        emptyHint:
+          'Adicione links como repositório GitHub, demo ao vivo ou itch.io.',
         labelField: 'Rótulo do botão',
         labelPlaceholderPt: 'ex: Código-fonte',
         labelPlaceholderEn: 'ex: Source code',

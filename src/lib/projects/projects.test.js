@@ -37,7 +37,10 @@ function makeValidProject(overrides = {}) {
 
 describe('projects schema helpers', () => {
   it('slugifies accented Portuguese titles into kebab-case', () => {
-    assert.equal(slugify('Meu Portfólio & Automação 2026!'), 'meu-portfolio-automacao-2026')
+    assert.equal(
+      slugify('Meu Portfólio & Automação 2026!'),
+      'meu-portfolio-automacao-2026',
+    )
     assert.equal(slugify('  ---Ação Rápida---  '), 'acao-rapida')
     assert.equal(slugify(''), '')
   })
@@ -71,7 +74,10 @@ describe('projects schema helpers', () => {
 
     assert.equal(rewrittenCount, 2)
     assert.equal(updated.images.cover.src, '/projects/new-slug/cover.png')
-    assert.equal(updated.images.gallery[0].src, '/projects/new-slug/screen-1.png')
+    assert.equal(
+      updated.images.gallery[0].src,
+      '/projects/new-slug/screen-1.png',
+    )
     assert.equal(updated.images.gallery[1].src, '/projects/shared/common.png')
   })
 })
@@ -83,7 +89,10 @@ describe('projects validation and warnings', () => {
     assert.equal(isValidSlug('-leading'), false)
 
     assert.equal(isValidProjectImagePath('/projects/game/cover.png'), true)
-    assert.equal(isValidProjectImagePath('/projects/game/sub/level-1.png'), true)
+    assert.equal(
+      isValidProjectImagePath('/projects/game/sub/level-1.png'),
+      true,
+    )
     assert.equal(isValidProjectImagePath('https://example.com/a.png'), false)
     assert.equal(isValidProjectImagePath('/projects/game/cover.jpg'), false)
     assert.equal(isValidProjectImagePath('/projects/../secret.png'), false)

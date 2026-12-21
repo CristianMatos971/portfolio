@@ -12,12 +12,12 @@ export const translations = {
     common: commonPt,
     home: homePt,
     projects: projectsPt,
-    admin: adminPt,
+    ...(import.meta.env.DEV ? { admin: adminPt } : {}),
   },
   en: {
     common: commonEn,
     home: homeEn,
     projects: projectsEn,
-    admin: adminEn,
+    ...(import.meta.env.DEV ? { admin: adminEn } : {}),
   },
 }
