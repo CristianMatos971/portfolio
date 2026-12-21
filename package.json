@@ -9,10 +9,11 @@
     "lint": "oxlint src tools vite.config.js",
     "format": "prettier --ignore-path .gitignore --write . '!package-lock.json'",
     "preview": "vite preview",
-    "check": "npm run test:tools && npm run check:repo",
+    "check": "npm run test:tools && npm run test:lib && npm run check:repo",
     "check:repo": "node tools/check-repo.js",
     "check:commits": "node tools/check-commits.js",
     "test:tools": "node --test tools/tests/*.test.js",
+    "test:lib": "node --test src/lib/**/*.test.js",
     "log:add": "node tools/log-add.js"
   },
   "prettier": {
