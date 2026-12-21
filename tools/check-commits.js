@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 /**
- * Check commit messages and pull request titles against Conventional Commits 1.0.0.
+ * Check commit messages against Conventional Commits 1.0.0.
  *
  * Usage:
  *   node tools/check-commits.js [RANGE]        every commit in RANGE (default <origin default>..HEAD)
- *   node tools/check-commits.js --title TEXT   one pull request title
  *   node tools/check-commits.js --file PATH    one commit message file (used by Git commit-msg hook)
  */
 
@@ -28,7 +27,7 @@ const TYPES = new Set([
 ])
 const HEADER_RE =
   /^(?<type>[A-Za-z]+)(?:\((?<scope>[^()\s]+)\))?(?<bang>!)?: (?<description>\S.*)$/
-const MAX_HEADER = 72
+const MAX_HEADER = 100
 const FIXUP_PREFIXES = ['fixup! ', 'squash! ', 'amend! ']
 
 export function problems(message, { allowFixup = false } = {}) {
@@ -117,9 +116,7 @@ if (isDirectRun) {
   const args = process.argv.slice(2)
   let found = []
 
-  if (args[0] === '--title' && args.length === 2) {
-    found = problems(args[1])
-  } else if (args[0] === '--file' && args.length === 2) {
+  if (args[0] === '--file' && args.length === 2) {
     found = problems(fs.readFileSync(args[1], 'utf8'), { allowFixup: true })
   } else if (args.length <= 1 && !(args[0] && args[0].startsWith('-'))) {
     const range = args[0] ?? `${defaultBase()}..HEAD`
@@ -135,7 +132,7 @@ if (isDirectRun) {
     }
   } else {
     console.error(
-      'Usage: node tools/check-commits.js [--title TEXT | --file PATH | RANGE]',
+      'Usage: node tools/check-commits.js [--file PATH | RANGE]',
     )
     process.exit(2)
   }

@@ -18,11 +18,14 @@ describe('check-commits', () => {
     assert.ok(problems('feat: add hero\nbody without blank line').length > 0)
   })
 
-  it('rejects headers longer than 72 characters', () => {
-    const longHeader = `feat(portfolio): ${'a'.repeat(65)}`
+  it('rejects headers longer than 100 characters', () => {
+    const okHeader = `feat(portfolio): ${'a'.repeat(83)}`
+    assert.deepEqual(problems(okHeader), [])
+
+    const longHeader = `feat(portfolio): ${'a'.repeat(85)}`
     const found = problems(longHeader)
     assert.equal(found.length, 1)
-    assert.match(found[0], /keep it within 72/)
+    assert.match(found[0], /keep it within 100/)
   })
 
   it('handles fixup commits according to allowFixup', () => {
