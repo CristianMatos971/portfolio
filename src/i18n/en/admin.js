@@ -126,9 +126,9 @@ export default {
           'PNG file not found in public/ yet. You can still save and place the file later.',
       },
       technologies: {
-        placeholder: 'e.g. React, Tailwind CSS, Godot',
-        addAction: 'Add',
-        emptyHint: 'Add tools, languages, or engines used in this project.',
+        placeholder: 'Search technology (e.g. React, Godot, Docker)...',
+        noResults: 'No matching technologies in the catalog.',
+        emptyHint: 'Search and select technologies used in this project.',
         removeAria: 'Remove technology',
       },
       links: {
@@ -161,6 +161,8 @@ export default {
     categoryInvalid: 'Select a valid category.',
     statusInvalid: 'Select a valid status.',
     orderInvalid: 'Enter a valid numeric order.',
+    technologyInvalid:
+      'One or more selected technologies are not in the supported catalog.',
     coverSrcRequired:
       'Enter a local PNG path for the cover image or clear its alt text to remove it.',
     imagePathInvalid:

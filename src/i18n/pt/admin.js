@@ -126,9 +126,10 @@ export default {
           'Arquivo PNG ainda não encontrado em public/. Você pode salvar mesmo assim e adicionar o arquivo depois.',
       },
       technologies: {
-        placeholder: 'ex: React, Tailwind CSS, Godot',
-        addAction: 'Adicionar',
-        emptyHint: 'Adicione as ferramentas, linguagens ou motores utilizados.',
+        placeholder: 'Buscar tecnologia (ex: React, Godot, Docker)...',
+        noResults: 'Nenhuma tecnologia encontrada no catálogo.',
+        emptyHint:
+          'Pesquise e selecione as tecnologias utilizadas neste projeto.',
         removeAria: 'Remover tecnologia',
       },
       links: {
@@ -162,6 +163,8 @@ export default {
     categoryInvalid: 'Selecione uma categoria válida.',
     statusInvalid: 'Selecione um status válido.',
     orderInvalid: 'Informe um número válido para a ordem.',
+    technologyInvalid:
+      'Uma ou mais tecnologias não existem no catálogo suportado.',
     coverSrcRequired:
       'Informe o caminho PNG da capa ou limpe o texto alternativo para removê-la.',
     imagePathInvalid:

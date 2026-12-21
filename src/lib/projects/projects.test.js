@@ -18,6 +18,7 @@ import {
   isValidSlug,
   validateProject,
 } from './validation.js'
+import { getTechnologyLabel, isValidTechnologyId } from './technologies.js'
 
 function makeValidProject(overrides = {}) {
   return {
@@ -137,6 +138,7 @@ describe('projects validation and warnings', () => {
       category: 'unknown',
       status: 'unknown',
       order: Number.NaN,
+      technologies: ['react', 'Made Up Tech'],
       images: {
         cover: { src: '/images/wrong.jpg', alt: { pt: '', en: '' } },
         gallery: [{ src: 'external.png', alt: { pt: '', en: '' } }],
@@ -153,10 +155,19 @@ describe('projects validation and warnings', () => {
     assert.equal(errors.category, 'categoryInvalid')
     assert.equal(errors.status, 'statusInvalid')
     assert.equal(errors.order, 'orderInvalid')
+    assert.equal(errors.technologies, 'technologyInvalid')
     assert.equal(errors['images.cover.src'], 'imagePathInvalid')
     assert.equal(errors['images.gallery.0.src'], 'imagePathInvalid')
     assert.equal(errors['links.0.label.pt'], 'linkLabelPtRequired')
     assert.equal(errors['links.0.url'], 'linkUrlInvalid')
+  })
+
+  it('validates canonical technology catalog ids and resolves labels', () => {
+    assert.equal(isValidTechnologyId('react'), true)
+    assert.equal(isValidTechnologyId('godot'), true)
+    assert.equal(isValidTechnologyId('Godot 4'), false)
+    assert.equal(getTechnologyLabel('tailwindcss'), 'Tailwind CSS')
+    assert.equal(getTechnologyLabel('unknown-id'), 'unknown-id')
   })
 
   it('emits non-blocking warning only when a published project lacks English fields', () => {
@@ -177,12 +188,12 @@ describe('projects validation and warnings', () => {
 })
 
 describe('projects serialization and ordering', () => {
-  it('normalizes blank covers to null and trims strings and technologies', () => {
+  it('normalizes blank covers to null and trims and deduplicates technologies', () => {
     const normalized = normalizeProject(
       makeValidProject({
         id: '  my-app  ',
         client: '  Acme  ',
-        technologies: [' React ', '  ', 'Vite'],
+        technologies: [' react ', '  ', 'vite', 'react'],
         images: {
           cover: { src: '  ', alt: { pt: ' ', en: '' } },
           gallery: [],
@@ -192,7 +203,7 @@ describe('projects serialization and ordering', () => {
 
     assert.equal(normalized.id, 'my-app')
     assert.equal(normalized.client, 'Acme')
-    assert.deepEqual(normalized.technologies, ['React', 'Vite'])
+    assert.deepEqual(normalized.technologies, ['react', 'vite'])
     assert.equal(normalized.images.cover, null)
   })
 

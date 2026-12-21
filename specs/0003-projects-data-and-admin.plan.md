@@ -35,9 +35,12 @@ This plan implements [Spec 0003](0003-projects-data-and-admin.md) with strict se
   - Exports factories: `createEmptyLocalizedText()`, `createEmptyImage(src = '')`, `createEmptyLink()`, `createEmptyProject(nextOrder = 1)`.
   - Exports `slugify(text)` (normalizes accents/diacritics via NFD, lowercases, collapses non-alphanumerics to single hyphens, trims edge hyphens).
   - Exports `rewriteProjectImagePaths(project, previousId, nextId)` returning `{ project, rewrittenCount }` when `/projects/<previousId>/` prefixes match.
+- `technologies.js`:
+  - Exports the curated `TECHNOLOGIES` catalog (`{ id, label, group }`) covering languages, frontend, backend, mobile, game-dev, databases, devops/tooling, and design/3D.
+  - Exports `TECHNOLOGY_BY_ID`, `isValidTechnologyId(id)`, and `getTechnologyLabel(id)` with zero React or icon dependencies so icons can be mapped optionally in UI code later.
 - `validation.js`:
   - Exports `isValidSlug(value)`, `isValidProjectImagePath(value)` (matches `/^\/projects\/.+\.png$/` without `..` traversal), `isValidHttpUrl(value)` (uses `new URL(value)` checking `http:` or `https:`).
-  - Exports `validateProject(project, existingProjects, editingId)` returning a map of structured error keys (translated via UI Copy) so validation stays locale-agnostic.
+  - Exports `validateProject(project, existingProjects, editingId)` returning a map of structured error keys (translated via UI Copy), including verifying all `technologies` entries exist in `TECHNOLOGY_BY_ID`.
   - Exports `getProjectWarnings(project)` returning structured warning keys (e.g., missing `en` translations when `status === 'published'`).
 - `serialization.js`:
   - Exports `normalizeProject(project)` (trims strings, normalizes empty `cover` to `null`, filters blank technologies).
@@ -55,6 +58,7 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
 - `Button.jsx`: Reusable button (and `as` / `to` link support or companion `ButtonLink`) with variants (`primary`, `secondary`, `ghost`, `danger`) and sizes (`sm`, `md`).
 - `Card.jsx`: Reusable `bg-surface border border-line rounded-lg` container with structured header divider and optional title/description/actions.
 - `Badge.jsx`: Reusable compact rectangular chip (`rounded`) with semantic variants (`neutral`, `brand`, `success`, `warning`, `danger`).
+- `TechBadge.jsx`: Reusable technology chip resolving canonical `id` to its display `label` from `technologies.js` (with optional `onRemove` action for editors and ready for optional icons in future public views).
 - `Field.jsx`: Shared form field wrapper rendering `<label>`, required indicator, helper hint, child control, and inline error/warning message.
 - `Input.jsx`, `Textarea.jsx`, `Select.jsx`, `Toggle.jsx`: Thin controlled inputs applying `CONTROL_BASE` + error ring automatically.
 - `ConfirmDialog.jsx`: Reusable accessible confirmation modal (Escape key + backdrop click to cancel, confirm button with `danger` or `primary` variant) used for both delete and reset confirmations.
@@ -83,7 +87,7 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
   - Shows a non-blocking folder-rename notice whenever an existing project's `id` changes and image paths are rewritten.
   - Composes:
     - `ImageField.jsx`: Shared component used for **both** `images.cover` and each item in `images.gallery` (DRY: handles `src`, suggested path button, localized `alt`, remove action, and live `<img>` preview with non-blocking missing-file badge via `onLoad`/`onError`).
-    - `TechnologiesEditor.jsx`: Reusable dynamic chip/row list editor for `technologies`.
+    - `TechnologiesEditor.jsx`: Searchable autocomplete picker over `TECHNOLOGIES` (keyboard + click selection, no free-form text) displaying selected items as removable `TechBadge` chips.
     - `LinksEditor.jsx`: Dynamic list editor for `links` (`label[contentLang]` + `url` with field-level error display).
 
 ### 5. Routing & Home Integration (`src/App.jsx`)

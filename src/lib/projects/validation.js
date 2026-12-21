@@ -1,4 +1,5 @@
 import { PROJECT_CATEGORIES, PROJECT_STATUSES } from './schema.js'
+import { isValidTechnologyId } from './technologies.js'
 
 const KEBAB_SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const PATH_SEGMENT_RE = /^[A-Za-z0-9._-]+$/
@@ -118,6 +119,13 @@ export function validateProject(
     }
   })
 
+  const technologies = Array.isArray(project?.technologies)
+    ? project.technologies
+    : []
+  if (technologies.some((tech) => !isValidTechnologyId(tech))) {
+    errors.technologies = 'technologyInvalid'
+  }
+
   const links = Array.isArray(project?.links) ? project.links : []
   links.forEach((item, index) => {
     if (!String(item?.label?.pt ?? '').trim()) {
@@ -168,6 +176,13 @@ export function getMissingLocaleFields(project, locale) {
       missing.push(`images.gallery.${index}.alt`)
     }
   })
+
+  const technologies = Array.isArray(project?.technologies)
+    ? project.technologies
+    : []
+  if (technologies.some((tech) => !isValidTechnologyId(tech))) {
+    errors.technologies = 'technologyInvalid'
+  }
 
   const links = Array.isArray(project?.links) ? project.links : []
   links.forEach((item, index) => {

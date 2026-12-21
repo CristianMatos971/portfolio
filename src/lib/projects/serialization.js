@@ -34,11 +34,12 @@ export function normalizeProject(project) {
       }))
     : []
 
-  const technologies = Array.isArray(project?.technologies)
+  const rawTechnologies = Array.isArray(project?.technologies)
     ? project.technologies
         .map((tech) => String(tech ?? '').trim())
         .filter((tech) => tech.length > 0)
     : []
+  const technologies = [...new Set(rawTechnologies)]
 
   const numericOrder = Number(project?.order)
 

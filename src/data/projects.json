@@ -18,7 +18,7 @@
       "category": "game-dev",
       "client": "Estúdio Orbital (Demo)",
       "status": "published",
-      "technologies": ["Godot 4", "GDScript", "WebGL", "Aseprite"],
+      "technologies": ["godot", "gdscript", "webgl", "aseprite"],
       "images": {
         "cover": {
           "src": "/projects/nebula-drifter/cover.png",

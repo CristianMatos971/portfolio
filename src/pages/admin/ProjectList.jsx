@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Button, Card } from '../../components/ui'
+import { Badge, Button, Card, TechBadge } from '../../components/ui'
 import { useLanguage } from '../../context/languageContext'
 import {
   getMissingLocaleFields,
@@ -210,13 +210,8 @@ export function ProjectList({
 
                     {visibleTechs.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1">
-                        {visibleTechs.map((tech) => (
-                          <span
-                            key={tech}
-                            className="border-line bg-canvas text-ink rounded border px-1.5 py-0.5 text-[10px] font-medium"
-                          >
-                            {tech}
-                          </span>
+                        {visibleTechs.map((techId) => (
+                          <TechBadge key={techId} id={techId} size="xs" />
                         ))}
                         {overflowTechCount > 0 && (
                           <span className="text-muted text-[10px] font-medium">

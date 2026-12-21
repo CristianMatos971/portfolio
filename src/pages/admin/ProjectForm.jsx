@@ -652,10 +652,12 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
           <Card title={copy.sections.technologies}>
             <TechnologiesEditor
               technologies={draft.technologies}
+              error={errorMessage('technologies')}
               copy={fieldsCopy.technologies}
-              onChange={(nextTechs) =>
+              onChange={(nextTechs) => {
+                clearFieldError('technologies')
                 setDraft((prev) => ({ ...prev, technologies: nextTechs }))
-              }
+              }}
             />
           </Card>
 

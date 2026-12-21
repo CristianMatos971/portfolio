@@ -12,13 +12,10 @@ export function Card({
 
   return (
     <section
-      className={cx(
-        'border-line bg-surface overflow-hidden rounded-lg border',
-        className,
-      )}
+      className={cx('border-line bg-surface rounded-lg border', className)}
     >
       {hasHeader && (
-        <div className="border-line bg-canvas/30 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2.5">
+        <div className="border-line bg-canvas/30 flex flex-wrap items-center justify-between gap-3 rounded-t-[7px] border-b px-4 py-2.5">
           <div>
             {title && (
               <h2 className="text-ink text-xs font-semibold tracking-wide uppercase">
