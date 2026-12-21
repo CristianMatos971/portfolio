@@ -16,13 +16,6 @@
     "test:lib": "node --test src/lib/**/*.test.js",
     "log:add": "node tools/log-add.js"
   },
-  "prettier": {
-    "semi": false,
-    "singleQuote": true,
-    "plugins": [
-      "prettier-plugin-tailwindcss"
-    ]
-  },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.94.0",

@@ -1,6 +1,6 @@
 import { Image as ImageIcon, ImageOff, Sparkles, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { Button, Field, Input } from '../../components/ui'
+import { Button, Field, Input } from '../ui'
 import { isValidProjectImagePath } from '../../lib/projects/validation'
 
 export function ImageField({

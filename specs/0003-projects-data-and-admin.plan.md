@@ -63,7 +63,7 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
 - `Input.jsx`, `Textarea.jsx`, `Select.jsx`, `Toggle.jsx`: Thin controlled inputs applying `CONTROL_BASE` + error ring automatically.
 - `ConfirmDialog.jsx`: Reusable accessible confirmation modal (Escape key + backdrop click to cancel, confirm button with `danger` or `primary` variant) used for both delete and reset confirmations.
 
-### 4. Dev-Only Admin Feature (`src/pages/admin/`)
+### 4. Dev-Only Admin Feature (`src/pages/AdminPage.jsx` & `src/components/admin/`)
 
 - `useProjectsAdmin.js`: Custom hook owning:
   - `projects` state initialized from `src/data/projects.json` (normalized & sorted).
@@ -94,7 +94,7 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
 
 - In `Home`: render a dev-only link button to `/admin` wrapped in `{import.meta.env.DEV && (...)}`.
 - In `App`:
-  - Define `const AdminPage = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminPage')) : null`.
+  - Define `const AdminPage = import.meta.env.DEV ? lazy(() => import('./pages/AdminPage')) : null`.
   - Inside `<Routes>`:
     - When `import.meta.env.DEV`: `<Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />`.
     - Otherwise (production): `<Route path="/admin" element={<Navigate to="/" replace />} />`.

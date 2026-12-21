@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Button, Card, TechBadge } from '../../components/ui'
+import { Badge, Button, Card, TechBadge } from '../ui'
 import { useLanguage } from '../../context/languageContext'
 import {
   getMissingLocaleFields,

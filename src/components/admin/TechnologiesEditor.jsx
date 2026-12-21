@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { cx, Input, TechBadge } from '../../components/ui'
+import { cx, Input, TechBadge } from '../ui'
 import { TECHNOLOGIES } from '../../lib/projects/technologies'
 
 export function TechnologiesEditor({ technologies, error, copy, onChange }) {

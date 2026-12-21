@@ -16,9 +16,17 @@ A static, frontend-only personal portfolio built with React 19 (JavaScript), Vit
 - `src/context/`: application-wide providers split into `.js` (context + hook) and `.jsx` (provider component) — currently `ThemeProvider` and `LanguageProvider`.
 - `src/i18n/`: modular UI Copy grouped by Locale (`pt/`, `en/`) and re-exported from `src/i18n/index.js`.
 - `src/data/`: structured Content Data (projects, experience, social links) where only translatable fields hold `{ pt, en }`.
-- `src/components/`: reusable UI controls and layout pieces (e.g., `ThemeToggle`, `LanguageToggle`).
+- `src/components/`: reusable UI controls, shared primitives (`ui/`), and feature-scoped components (e.g., `admin/`).
+- `src/lib/`: framework-agnostic domain logic grouped by feature (e.g., `lib/projects/` for schemas, validation, serialization, and catalogs — preferred over generic `utils/` or `helpers/`).
+- `src/pages/`: route-level page components (`HomePage.jsx`, `AdminPage.jsx`).
 - `src/App.jsx` & `src/main.jsx`: router setup and top-level provider composition.
 - `tools/`: zero-dependency Node.js scripts enforcing repository knowledge consistency (`check-repo.js`), Conventional Commits (`check-commits.js`), and log entries (`log-add.js`).
+
+## Naming conventions
+
+- **React components (`.jsx`)**: `PascalCase` matching the exported component (except Vite's `src/main.jsx`).
+- **Hooks, contexts, and JS modules (`.js`)**: `camelCase` (or lowercase single word) matching the primary export/purpose.
+- **Directories, repo scripts, and docs**: `lowercase` / `kebab-case`.
 
 ## Why it is this shape
 

@@ -91,21 +91,20 @@ export function reorderProjects(projects, fromIndex, direction) {
   swapped[fromIndex] = swapped[targetIndex]
   swapped[targetIndex] = temp
 
-  return swapped.map((item, idx) => ({
-    ...item,
-    order: idx + 1,
-  }))
+  return swapped.map((item, idx) => ({ ...item, order: idx + 1 }))
 }
 
 export function parseInitialProjects(documentData) {
   const list = Array.isArray(documentData?.projects)
     ? documentData.projects
     : []
-  return sortProjects(list.map(normalizeProject))
+  return sortProjects(list.map((project) => normalizeProject(project)))
 }
 
 export function serializeProjectsDocument(projects) {
-  const normalized = sortProjects(projects.map(normalizeProject))
+  const normalized = sortProjects(
+    projects.map((project) => normalizeProject(project)),
+  )
   return `${JSON.stringify(
     {
       schemaVersion: PROJECTS_SCHEMA_VERSION,

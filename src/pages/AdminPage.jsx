@@ -7,13 +7,13 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import { useState } from 'react'
-import { LanguageToggle } from '../../components/LanguageToggle'
-import { ThemeToggle } from '../../components/ThemeToggle'
-import { Badge, Button, ButtonLink, ConfirmDialog } from '../../components/ui'
-import { useLanguage } from '../../context/languageContext'
-import { ProjectForm } from './ProjectForm'
-import { ProjectList } from './ProjectList'
-import { useProjectsAdmin } from './useProjectsAdmin'
+import { LanguageToggle } from '../components/LanguageToggle'
+import { ThemeToggle } from '../components/ThemeToggle'
+import { ProjectForm } from '../components/admin/ProjectForm'
+import { ProjectList } from '../components/admin/ProjectList'
+import { useProjectsAdmin } from '../components/admin/useProjectsAdmin'
+import { Badge, Button, ButtonLink, ConfirmDialog } from '../components/ui'
+import { useLanguage } from '../context/languageContext'
 
 export default function AdminPage() {
   const { t } = useLanguage()

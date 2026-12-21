@@ -9,24 +9,14 @@ import {
   serializeProjectsDocument,
   sortProjects,
 } from '../../lib/projects/serialization'
-import {
-  getProjectWarnings,
-  validateProject,
-} from '../../lib/projects/validation'
+import { getProjectWarnings, validateProject } from '../../lib/projects/validation'
 
 export function useProjectsAdmin() {
-  const bundledProjects = useMemo(
-    () => parseInitialProjects(projectsDocument),
-    [],
-  )
-  const bundledSnapshot = useMemo(
-    () => serializeProjectsDocument(bundledProjects),
-    [bundledProjects],
-  )
+  const bundledProjects = useMemo(() => parseInitialProjects(projectsDocument), [])
+  const bundledSnapshot = useMemo(() => serializeProjectsDocument(bundledProjects), [bundledProjects])
 
   const [projects, setProjects] = useState(bundledProjects)
-  const [lastExportedSnapshot, setLastExportedSnapshot] =
-    useState(bundledSnapshot)
+  const [lastExportedSnapshot, setLastExportedSnapshot] = useState(bundledSnapshot)
   const [justExported, setJustExported] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [editorState, setEditorState] = useState({
@@ -34,10 +24,7 @@ export function useProjectsAdmin() {
     editingId: null,
   })
 
-  const currentSnapshot = useMemo(
-    () => serializeProjectsDocument(projects),
-    [projects],
-  )
+  const currentSnapshot = useMemo(() => serializeProjectsDocument(projects), [projects])
   const hasUnexportedChanges = currentSnapshot !== lastExportedSnapshot
   const canReset = currentSnapshot !== bundledSnapshot
 
@@ -82,8 +69,7 @@ export function useProjectsAdmin() {
 
   const saveProject = useCallback(
     (draft) => {
-      const targetId =
-        editorState.mode === 'edit' ? editorState.editingId : null
+      const targetId = editorState.mode === 'edit' ? editorState.editingId : null
       const validation = validateProject(draft, projects, targetId)
       if (!validation.valid) {
         return { ok: false, errors: validation.errors }
@@ -112,9 +98,7 @@ export function useProjectsAdmin() {
 
   const deleteProject = useCallback((projectId) => {
     setProjects((prev) => prev.filter((item) => item.id !== projectId))
-    setEditorState((prev) =>
-      prev.editingId === projectId ? { mode: 'idle', editingId: null } : prev,
-    )
+    setEditorState((prev) => (prev.editingId === projectId ? { mode: 'idle', editingId: null } : prev))
     setJustExported(false)
     setJustSaved(false)
   }, [])

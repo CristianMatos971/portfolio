@@ -26,7 +26,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="bg-canvas/80 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onCancel}
       role="presentation"
     >

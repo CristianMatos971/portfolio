@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Button, Field, Input } from '../../components/ui'
+import { Button, Field, Input } from '../ui'
 import { createEmptyLink } from '../../lib/projects/schema'
 
 export function LinksEditor({

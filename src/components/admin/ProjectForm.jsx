@@ -17,7 +17,7 @@ import {
   Select,
   Textarea,
   Toggle,
-} from '../../components/ui'
+} from '../ui'
 import { useLanguage } from '../../context/languageContext'
 import {
   cloneProject,
