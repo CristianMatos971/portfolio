@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "nebula-drifter",
+      "title": {
+        "pt": "Nebula Drifter",
+        "en": "Nebula Drifter"
+      },
+      "subtitle": {
+        "pt": "Jogo roguelite espacial 2D com física vetorial e setores procedurais",
+        "en": "2D space roguelite featuring vector physics and procedural sectors"
+      },
+      "description": {
+        "pt": "## Visão geral\n\n**Nebula Drifter** é um protótipo jogável de exploração e combate espacial focado em controle de inércia, gerenciamento de energia e construção modular de naves.\n\n### Principais recursos\n\n- Geração procedural de setores com eventos dinâmicos e anomalias gravitacionais.\n- Editor modular de armamentos, propulsores e escudos reativos.\n- Telemetria de desempenho rodando a `60 FPS` constantes no navegador.",
+        "en": "## Overview\n\n**Nebula Drifter** is a playable space exploration and combat prototype focused on inertia control, power routing, and modular ship building.\n\n### Key features\n\n- Procedural sector generation with dynamic events and gravitational anomalies.\n- Modular loadout editor for weapons, thrusters, and reactive shields.\n- Performance telemetry running at a locked `60 FPS` in the browser."
+      },
+      "category": "game-dev",
+      "client": "Estúdio Orbital (Demo)",
+      "status": "published",
+      "technologies": ["godot", "gdscript", "webgl", "aseprite"],
+      "images": {
+        "cover": {
+          "src": "/projects/nebula-drifter/cover.png",
+          "alt": {
+            "pt": "Tela título de Nebula Drifter com nave em órbita",
+            "en": "Nebula Drifter title screen showing an orbiting ship"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/nebula-drifter/gallery-1.png",
+            "alt": {
+              "pt": "Combate espacial no Setor Alfa com indicadores de escudo",
+              "en": "Space combat in Sector Alpha with shield indicators"
+            }
+          },
+          {
+            "src": "/projects/nebula-drifter/gallery-2.png",
+            "alt": {
+              "pt": "Interface do editor modular de equipamentos da nave",
+              "en": "Modular ship loadout editor interface"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Jogar demo (itch.io)",
+            "en": "Play demo (itch.io)"
+          },
+          "url": "https://itch.io"
+        },
+        {
+          "label": {
+            "pt": "Código-fonte",
+            "en": "Source code"
+          },
+          "url": "https://github.com"
+        }
+      ],
+      "featured": true,
+      "order": 1
+    }
+  ]
+}
