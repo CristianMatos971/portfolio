@@ -25,9 +25,11 @@ A static, frontend-only personal portfolio built with React 19 (JavaScript), Vit
 - Internationalization uses a lightweight custom React Context with modular `src/i18n/{pt,en}/` files instead of `react-i18next` to avoid extra runtime boilerplate for a two-locale portfolio ([ADR 0001](adr/0001-react-context-i18n.md)).
 - Theming uses semantic Tailwind v4 color tokens (`canvas`, `surface`, `line`, `ink`, `muted`, `brand`) defined once in `src/index.css` so components stay free of repetitive `dark:` prefixes and palette adjustments happen in one place ([ADR 0002](adr/0002-semantic-tailwind-theme-tokens.md)).
 - Repository documentation, specs, ADRs, skills, and Node.js integrity checkers follow a tailored agentic repository layout built for Antigravity (`agy`) without Python or cross-tool router clutter ([ADR 0003](adr/0003-agentic-repository-layout.md)).
+- Portfolio project Content Data lives in a versioned static JSON file (`src/data/projects.json`) authored locally through a development-only `/admin` route that validates and exports JSON, keeping production completely static and backend-free ([ADR 0004](adr/0004-static-json-local-admin.md)).
 
 ## Sources
 
 - [ADR 0001](adr/0001-react-context-i18n.md)
 - [ADR 0002](adr/0002-semantic-tailwind-theme-tokens.md)
 - [ADR 0003](adr/0003-agentic-repository-layout.md)
+- [ADR 0004](adr/0004-static-json-local-admin.md)
