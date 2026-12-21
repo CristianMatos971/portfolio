@@ -53,8 +53,8 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
 
 - `styles.js`: Shared class constants (`CONTROL_BASE`, `CONTROL_ERROR`, `SURFACE_PANEL`, button variant/size maps, badge variant maps).
 - `Button.jsx`: Reusable button (and `as` / `to` link support or companion `ButtonLink`) with variants (`primary`, `secondary`, `ghost`, `danger`) and sizes (`sm`, `md`).
-- `Card.jsx`: Reusable `bg-surface border border-line rounded-2xl` container with optional title/description/actions header.
-- `Badge.jsx`: Reusable pill component with semantic variants (`neutral`, `brand`, `success`, `warning`, `danger`).
+- `Card.jsx`: Reusable `bg-surface border border-line rounded-lg` container with structured header divider and optional title/description/actions.
+- `Badge.jsx`: Reusable compact rectangular chip (`rounded`) with semantic variants (`neutral`, `brand`, `success`, `warning`, `danger`).
 - `Field.jsx`: Shared form field wrapper rendering `<label>`, required indicator, helper hint, child control, and inline error/warning message.
 - `Input.jsx`, `Textarea.jsx`, `Select.jsx`, `Toggle.jsx`: Thin controlled inputs applying `CONTROL_BASE` + error ring automatically.
 - `ConfirmDialog.jsx`: Reusable accessible confirmation modal (Escape key + backdrop click to cancel, confirm button with `danger` or `primary` variant) used for both delete and reset confirmations.
@@ -68,15 +68,16 @@ Centralizes visual styling so no component repeats long Tailwind input/button/su
   - `beforeunload` event listener active whenever `isDirty` is `true`.
   - CRUD + reorder + reset + export actions (`saveProject`, `deleteProject`, `moveProject`, `resetProjects`, `exportProjects`).
 - `AdminPage.jsx`:
-  - Sticky top bar with Home back-link, title, `ThemeToggle`, `LanguageToggle`, Reset button (enabled when dirty), and Export `projects.json` button.
+  - Sticky top bar (`h-14`) with Home back-link, title, `ThemeToggle`, `LanguageToggle`, Reset button (enabled when dirty), Export `projects.json` button, and context-aware New Project button.
   - Persistent dirty-state banner reminding the owner to download and replace `src/data/projects.json`.
-  - Responsive two-column layout: `ProjectList` on the left, `ProjectForm` (or empty-selection prompt) on the right.
+  - Two dedicated full-width views under `<header>`: defaults to `ProjectList` (full-width catalog overview), and switches the entire `<main>` workspace to `ProjectForm` when creating or editing a project (returning to the catalog on save or cancel).
   - Uses `ConfirmDialog` for delete and reset actions.
 - `ProjectList.jsx`:
   - Empty state with primary "New project" button when `projects.length === 0`.
-  - Compact rows displaying title (active Locale with `pt` fallback), `id`, `order`, `category` & `status` `Badge`s, `featured` indicator, missing-`en` warning badge, move-up/move-down icon buttons, edit selection, and delete trigger.
+  - Rich horizontal rows displaying order + move-up/move-down buttons, `16:9` cover thumbnail preview, title & subtitle (active Locale with `pt` fallback), `id`, `client`, `category` & `status` `Badge`s, `featured` indicator, missing-`en` warning badge, image/link counters, technology chips, edit button, and delete trigger.
 - `ProjectForm.jsx`:
-  - In-form `PT / EN` tab bar (independent of `useLanguage()`), displaying subtle completeness dots for each language.
+  - Sticky editor sub-toolbar with back-to-list button, active title, in-form `PT / EN` segmented control (independent of `useLanguage()`, with completeness indicators), and top Cancel / Save actions.
+  - Low-scroll 12-column grid (`8 cols` for side-by-side title/subtitle + Markdown description + horizontal media rows; `4 cols` for identity/classification + technologies + external links).
   - Core fields using `Field` + `Input`/`Select`/`Textarea`/`Toggle`.
   - Auto-suggests `id` via `slugify(title.pt)` while creating until the owner edits `id` manually.
   - Shows a non-blocking folder-rename notice whenever an existing project's `id` changes and image paths are rewritten.

@@ -9,7 +9,7 @@ export function Select({
 }) {
   return (
     <select
-      className={cx(CONTROL_BASE, invalid && CONTROL_INVALID, className)}
+      className={cx('h-9', CONTROL_BASE, invalid && CONTROL_INVALID, className)}
       aria-invalid={invalid || undefined}
       {...props}
     >

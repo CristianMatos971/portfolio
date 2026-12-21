@@ -6,7 +6,7 @@ export function Textarea({ invalid = false, rows = 5, className, ...props }) {
       rows={rows}
       className={cx(
         CONTROL_BASE,
-        'resize-y leading-relaxed',
+        'resize-y py-2 leading-relaxed',
         invalid && CONTROL_INVALID,
         className,
       )}

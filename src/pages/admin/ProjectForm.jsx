@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
-  CheckCircle2,
+  ArrowLeft,
+  Check,
   FolderSync,
   ImagePlus,
   Plus,
@@ -8,7 +9,6 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import {
-  Badge,
   Button,
   Card,
   cx,
@@ -52,7 +52,6 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
   )
   const [renamedPathsNotice, setRenamedPathsNotice] = useState(false)
   const [errors, setErrors] = useState({})
-  const [savedNotice, setSavedNotice] = useState(false)
 
   const missingPt = getMissingLocaleFields(draft, 'pt')
   const missingEn = getMissingLocaleFields(draft, 'en')
@@ -75,11 +74,6 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
       delete next[fieldKey]
       return next
     })
-  }
-
-  const updateDraft = (updater) => {
-    setSavedNotice(false)
-    setDraft(updater)
   }
 
   const applyIdPathRewriteIfNeeded = (candidateDraft) => {
@@ -107,7 +101,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
 
   const handleTitleChange = (value) => {
     clearFieldError(`title.${contentLocale}`)
-    updateDraft((prev) => {
+    setDraft((prev) => {
       const shouldSuggestSlug =
         mode === 'create' && !idManuallyEdited && contentLocale === 'pt'
       return {
@@ -126,7 +120,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
     if (!suggested) return
     clearFieldError('id')
     setIdManuallyEdited(true)
-    updateDraft((prev) =>
+    setDraft((prev) =>
       applyIdPathRewriteIfNeeded({
         ...prev,
         id: suggested,
@@ -135,7 +129,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
   }
 
   const handleAddGalleryImage = () => {
-    updateDraft((prev) => ({
+    setDraft((prev) => ({
       ...prev,
       images: {
         ...prev.images,
@@ -151,7 +145,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
 
   const handleGalleryItemChange = (index, nextImage) => {
     clearFieldError(`images.gallery.${index}.src`)
-    updateDraft((prev) => ({
+    setDraft((prev) => ({
       ...prev,
       images: {
         ...prev.images,
@@ -164,7 +158,7 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
 
   const handleGalleryItemRemove = (index) => {
     setErrors({})
-    updateDraft((prev) => ({
+    setDraft((prev) => ({
       ...prev,
       images: {
         ...prev.images,
@@ -183,90 +177,119 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
     const result = onSave(preparedDraft)
     if (!result.ok) {
       setErrors(result.errors)
-      setSavedNotice(false)
       const hasPtError = Object.keys(result.errors).some((key) =>
         key.endsWith('.pt'),
       )
       if (hasPtError && contentLocale !== 'pt') {
         setContentLocale('pt')
       }
-      return
     }
-
-    setErrors({})
-    setSavedNotice(true)
   }
 
   const errorMessage = (key) =>
     errors[key] ? validationCopy[errors[key]] : undefined
 
-  return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-ink text-lg font-semibold">
-          {mode === 'create' ? copy.createTitle : copy.editTitle}
-        </h2>
+  const headerTitle =
+    mode === 'create'
+      ? copy.createTitle
+      : `${copy.editTitle}: ${draft.title.pt || draft.id}`
 
-        <div
-          className="border-line bg-surface inline-flex items-center rounded-xl border p-1"
-          role="tablist"
-          aria-label={copy.contentLocaleLabel}
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={contentLocale === 'pt'}
-            onClick={() => setContentLocale('pt')}
-            className={cx(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-              contentLocale === 'pt'
-                ? 'bg-brand text-canvas'
-                : 'text-muted hover:text-ink',
-            )}
+  return (
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <div className="border-line bg-surface/95 sticky top-14 z-20 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 backdrop-blur-xs">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Button variant="ghost" size="sm" onClick={onCancel}>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            {copy.backToList}
+          </Button>
+          <span className="bg-line h-4 w-px" />
+          <h2 className="text-ink truncate text-sm font-semibold">
+            {headerTitle}
+          </h2>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="border-line bg-canvas inline-flex items-center rounded-md border p-0.5"
+            role="tablist"
+            aria-label={copy.contentLocaleLabel}
           >
-            {copy.localePt}
-            {missingPt.length > 0 && (
-              <span
-                className={cx(
-                  'h-1.5 w-1.5 rounded-full',
-                  contentLocale === 'pt' ? 'bg-canvas' : 'bg-danger',
-                )}
-              />
-            )}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={contentLocale === 'en'}
-            onClick={() => setContentLocale('en')}
-            className={cx(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
-              contentLocale === 'en'
-                ? 'bg-brand text-canvas'
-                : 'text-muted hover:text-ink',
-            )}
-          >
-            {copy.localeEn}
-            {missingEn.length > 0 && (
-              <span
-                className={cx(
-                  'py-0.2 rounded-full px-1.5 text-[10px]',
-                  contentLocale === 'en'
-                    ? 'bg-canvas/20 text-canvas'
-                    : 'bg-canvas text-muted',
-                )}
-              >
-                {copy.localeIncomplete}
-              </span>
-            )}
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={contentLocale === 'pt'}
+              onClick={() => setContentLocale('pt')}
+              className={cx(
+                'inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors',
+                contentLocale === 'pt'
+                  ? 'bg-brand text-canvas'
+                  : 'text-muted hover:text-ink',
+              )}
+            >
+              {copy.localePt}
+              {missingPt.length > 0 && (
+                <span
+                  className={cx(
+                    'h-1.5 w-1.5 rounded-full',
+                    contentLocale === 'pt' ? 'bg-canvas' : 'bg-danger',
+                  )}
+                />
+              )}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={contentLocale === 'en'}
+              onClick={() => setContentLocale('en')}
+              className={cx(
+                'inline-flex cursor-pointer items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors',
+                contentLocale === 'en'
+                  ? 'bg-brand text-canvas'
+                  : 'text-muted hover:text-ink',
+              )}
+            >
+              {copy.localeEn}
+              {missingEn.length > 0 && (
+                <span
+                  className={cx(
+                    'rounded px-1 text-[10px]',
+                    contentLocale === 'en'
+                      ? 'bg-canvas/20 text-canvas'
+                      : 'bg-surface text-muted',
+                  )}
+                >
+                  {copy.localeIncomplete}
+                </span>
+              )}
+            </button>
+          </div>
+
+          <Button variant="secondary" size="sm" onClick={onCancel}>
+            {copy.actions.cancel}
+          </Button>
+          <Button type="submit" variant="primary" size="sm">
+            <Check className="h-3.5 w-3.5" />
+            {mode === 'create'
+              ? copy.actions.saveCreate
+              : copy.actions.saveUpdate}
+          </Button>
         </div>
       </div>
 
+      {Object.keys(errors).length > 0 && (
+        <div
+          role="alert"
+          className="border-danger/40 bg-danger/10 text-danger flex items-center gap-2 rounded-md border px-3.5 py-2.5 text-xs font-medium"
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0" />
+          <span>{validationCopy.summary}</span>
+        </div>
+      )}
+
       {warnings.length > 0 && (
-        <div className="border-warning/30 bg-warning/10 text-warning flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <div className="space-y-1">
+        <div className="border-warning/30 bg-warning/10 text-warning flex items-start gap-2 rounded-md border px-3.5 py-2.5 text-xs">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <div className="space-y-0.5">
             {warnings.map((code) => (
               <p key={code}>{t.admin.warnings[code]}</p>
             ))}
@@ -274,404 +297,387 @@ export function ProjectForm({ mode, initialProject, onSave, onCancel }) {
         </div>
       )}
 
-      <Card title={copy.sections.localizedCopy}>
-        <div className="space-y-4">
-          <Field
-            label={`${fieldsCopy.title.label} (${contentLocale.toUpperCase()})`}
-            htmlFor={`project-title-${contentLocale}`}
-            required={contentLocale === 'pt'}
-            error={
-              contentLocale === 'pt' ? errorMessage('title.pt') : undefined
-            }
-          >
-            <Input
-              id={`project-title-${contentLocale}`}
-              value={draft.title[contentLocale]}
-              onChange={(event) => handleTitleChange(event.target.value)}
-              placeholder={
-                contentLocale === 'pt'
-                  ? fieldsCopy.title.placeholderPt
-                  : fieldsCopy.title.placeholderEn
-              }
-              invalid={contentLocale === 'pt' && Boolean(errors['title.pt'])}
-            />
-          </Field>
-
-          <Field
-            label={`${fieldsCopy.subtitle.label} (${contentLocale.toUpperCase()})`}
-            htmlFor={`project-subtitle-${contentLocale}`}
-            required={contentLocale === 'pt'}
-            error={
-              contentLocale === 'pt' ? errorMessage('subtitle.pt') : undefined
-            }
-          >
-            <Input
-              id={`project-subtitle-${contentLocale}`}
-              value={draft.subtitle[contentLocale]}
-              onChange={(event) => {
-                clearFieldError(`subtitle.${contentLocale}`)
-                updateDraft((prev) => ({
-                  ...prev,
-                  subtitle: {
-                    ...prev.subtitle,
-                    [contentLocale]: event.target.value,
-                  },
-                }))
-              }}
-              placeholder={
-                contentLocale === 'pt'
-                  ? fieldsCopy.subtitle.placeholderPt
-                  : fieldsCopy.subtitle.placeholderEn
-              }
-              invalid={contentLocale === 'pt' && Boolean(errors['subtitle.pt'])}
-            />
-          </Field>
-
-          <Field
-            label={`${fieldsCopy.description.label} (${contentLocale.toUpperCase()})`}
-            htmlFor={`project-description-${contentLocale}`}
-            required={contentLocale === 'pt'}
-            hint={fieldsCopy.description.hint}
-            error={
-              contentLocale === 'pt'
-                ? errorMessage('description.pt')
-                : undefined
-            }
-          >
-            <Textarea
-              id={`project-description-${contentLocale}`}
-              rows={7}
-              value={draft.description[contentLocale]}
-              onChange={(event) => {
-                clearFieldError(`description.${contentLocale}`)
-                updateDraft((prev) => ({
-                  ...prev,
-                  description: {
-                    ...prev.description,
-                    [contentLocale]: event.target.value,
-                  },
-                }))
-              }}
-              placeholder={
-                contentLocale === 'pt'
-                  ? fieldsCopy.description.placeholderPt
-                  : fieldsCopy.description.placeholderEn
-              }
-              invalid={
-                contentLocale === 'pt' && Boolean(errors['description.pt'])
-              }
-              className="font-mono text-xs"
-            />
-          </Field>
-        </div>
-      </Card>
-
-      <Card title={copy.sections.identity}>
-        <div className="space-y-4">
-          <Field
-            label={fieldsCopy.id.label}
-            htmlFor="project-id"
-            required
-            hint={fieldsCopy.id.hint}
-            error={errorMessage('id')}
-            action={
-              draft.title.pt.trim() || draft.title.en.trim() ? (
-                <button
-                  type="button"
-                  onClick={handleSuggestIdFromTitle}
-                  className="text-brand inline-flex cursor-pointer items-center gap-1 text-xs font-medium hover:underline"
+      <div className="grid items-start gap-4 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-8">
+          <Card title={copy.sections.localizedCopy}>
+            <div className="space-y-3.5">
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                <Field
+                  label={`${fieldsCopy.title.label} (${contentLocale.toUpperCase()})`}
+                  htmlFor={`project-title-${contentLocale}`}
+                  required={contentLocale === 'pt'}
+                  error={
+                    contentLocale === 'pt'
+                      ? errorMessage('title.pt')
+                      : undefined
+                  }
                 >
-                  <Sparkles className="h-3 w-3" />
-                  {fieldsCopy.id.suggestAction}
-                </button>
-              ) : null
-            }
-          >
-            <Input
-              id="project-id"
-              value={draft.id}
-              onChange={(event) => {
-                clearFieldError('id')
-                setIdManuallyEdited(true)
-                updateDraft((prev) => ({ ...prev, id: event.target.value }))
-              }}
-              onBlur={handleIdBlur}
-              placeholder={fieldsCopy.id.placeholder}
-              invalid={Boolean(errors.id)}
-              className="font-mono"
-            />
-          </Field>
+                  <Input
+                    id={`project-title-${contentLocale}`}
+                    value={draft.title[contentLocale]}
+                    onChange={(event) => handleTitleChange(event.target.value)}
+                    placeholder={
+                      contentLocale === 'pt'
+                        ? fieldsCopy.title.placeholderPt
+                        : fieldsCopy.title.placeholderEn
+                    }
+                    invalid={
+                      contentLocale === 'pt' && Boolean(errors['title.pt'])
+                    }
+                  />
+                </Field>
 
-          {renamedPathsNotice && (
-            <div className="border-brand/30 bg-brand/10 text-brand flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs">
-              <FolderSync className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{fieldsCopy.id.renamedNotice}</span>
-            </div>
-          )}
+                <Field
+                  label={`${fieldsCopy.subtitle.label} (${contentLocale.toUpperCase()})`}
+                  htmlFor={`project-subtitle-${contentLocale}`}
+                  required={contentLocale === 'pt'}
+                  error={
+                    contentLocale === 'pt'
+                      ? errorMessage('subtitle.pt')
+                      : undefined
+                  }
+                >
+                  <Input
+                    id={`project-subtitle-${contentLocale}`}
+                    value={draft.subtitle[contentLocale]}
+                    onChange={(event) => {
+                      clearFieldError(`subtitle.${contentLocale}`)
+                      setDraft((prev) => ({
+                        ...prev,
+                        subtitle: {
+                          ...prev.subtitle,
+                          [contentLocale]: event.target.value,
+                        },
+                      }))
+                    }}
+                    placeholder={
+                      contentLocale === 'pt'
+                        ? fieldsCopy.subtitle.placeholderPt
+                        : fieldsCopy.subtitle.placeholderEn
+                    }
+                    invalid={
+                      contentLocale === 'pt' && Boolean(errors['subtitle.pt'])
+                    }
+                  />
+                </Field>
+              </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label={fieldsCopy.category.label}
-              htmlFor="project-category"
-              required
-              error={errorMessage('category')}
-            >
-              <Select
-                id="project-category"
-                options={categoryOptions}
-                value={draft.category}
-                onChange={(event) => {
-                  clearFieldError('category')
-                  updateDraft((prev) => ({
-                    ...prev,
-                    category: event.target.value,
-                  }))
-                }}
-                invalid={Boolean(errors.category)}
-              />
-            </Field>
-
-            <Field
-              label={fieldsCopy.status.label}
-              htmlFor="project-status"
-              required
-              error={errorMessage('status')}
-            >
-              <Select
-                id="project-status"
-                options={statusOptions}
-                value={draft.status}
-                onChange={(event) => {
-                  clearFieldError('status')
-                  updateDraft((prev) => ({
-                    ...prev,
-                    status: event.target.value,
-                  }))
-                }}
-                invalid={Boolean(errors.status)}
-              />
-            </Field>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label={fieldsCopy.client.label}
-              htmlFor="project-client"
-              hint={fieldsCopy.client.hint}
-            >
-              <Input
-                id="project-client"
-                value={draft.client}
-                onChange={(event) =>
-                  updateDraft((prev) => ({
-                    ...prev,
-                    client: event.target.value,
-                  }))
+              <Field
+                label={`${fieldsCopy.description.label} (${contentLocale.toUpperCase()})`}
+                htmlFor={`project-description-${contentLocale}`}
+                required={contentLocale === 'pt'}
+                hint={fieldsCopy.description.hint}
+                error={
+                  contentLocale === 'pt'
+                    ? errorMessage('description.pt')
+                    : undefined
                 }
-                placeholder={fieldsCopy.client.placeholder}
-              />
-            </Field>
+              >
+                <Textarea
+                  id={`project-description-${contentLocale}`}
+                  rows={6}
+                  value={draft.description[contentLocale]}
+                  onChange={(event) => {
+                    clearFieldError(`description.${contentLocale}`)
+                    setDraft((prev) => ({
+                      ...prev,
+                      description: {
+                        ...prev.description,
+                        [contentLocale]: event.target.value,
+                      },
+                    }))
+                  }}
+                  placeholder={
+                    contentLocale === 'pt'
+                      ? fieldsCopy.description.placeholderPt
+                      : fieldsCopy.description.placeholderEn
+                  }
+                  invalid={
+                    contentLocale === 'pt' && Boolean(errors['description.pt'])
+                  }
+                  className="font-mono text-xs"
+                />
+              </Field>
+            </div>
+          </Card>
 
-            <Field
-              label={fieldsCopy.order.label}
-              htmlFor="project-order"
-              required
-              hint={fieldsCopy.order.hint}
-              error={errorMessage('order')}
-            >
-              <Input
-                id="project-order"
-                type="number"
-                step="1"
-                value={draft.order}
-                onChange={(event) => {
-                  clearFieldError('order')
-                  const raw = event.target.value
-                  updateDraft((prev) => ({
-                    ...prev,
-                    order: raw === '' ? '' : Number(raw),
-                  }))
-                }}
-                invalid={Boolean(errors.order)}
-              />
-            </Field>
-          </div>
-
-          <Toggle
-            id="project-featured"
-            checked={draft.featured}
-            onChange={(nextChecked) =>
-              updateDraft((prev) => ({ ...prev, featured: nextChecked }))
-            }
-            label={fieldsCopy.featured.label}
-            description={fieldsCopy.featured.description}
-          />
-        </div>
-      </Card>
-
-      <Card title={copy.sections.media}>
-        <div className="space-y-6">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-ink text-xs font-medium">
-                {fieldsCopy.cover.label}
-              </span>
-              {!draft.images.cover && (
+          <Card
+            title={copy.sections.media}
+            actions={
+              <div className="flex items-center gap-2">
+                {!draft.images.cover && (
+                  <Button
+                    variant="secondary"
+                    size="xs"
+                    onClick={() =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        images: {
+                          ...prev.images,
+                          cover: createEmptyImage(getDefaultCoverPath(prev.id)),
+                        },
+                      }))
+                    }
+                  >
+                    <ImagePlus className="h-3.5 w-3.5" />
+                    {fieldsCopy.cover.addAction}
+                  </Button>
+                )}
                 <Button
                   variant="secondary"
                   size="xs"
-                  onClick={() =>
-                    updateDraft((prev) => ({
-                      ...prev,
-                      images: {
-                        ...prev.images,
-                        cover: createEmptyImage(getDefaultCoverPath(prev.id)),
-                      },
-                    }))
-                  }
+                  onClick={handleAddGalleryImage}
                 >
-                  <ImagePlus className="h-3.5 w-3.5" />
-                  {fieldsCopy.cover.addAction}
+                  <Plus className="h-3.5 w-3.5" />
+                  {fieldsCopy.gallery.addAction}
                 </Button>
-              )}
-            </div>
-
-            {draft.images.cover ? (
-              <ImageField
-                idPrefix="cover"
-                image={draft.images.cover}
-                contentLocale={contentLocale}
-                suggestedPath={getDefaultCoverPath(draft.id)}
-                srcError={errorMessage('images.cover.src')}
-                copy={fieldsCopy.image}
-                removeLabel={fieldsCopy.cover.removeAction}
-                onChange={(nextCover) => {
-                  clearFieldError('images.cover.src')
-                  updateDraft((prev) => ({
-                    ...prev,
-                    images: {
-                      ...prev.images,
-                      cover: nextCover,
-                    },
-                  }))
-                }}
-                onRemove={() => {
-                  clearFieldError('images.cover.src')
-                  updateDraft((prev) => ({
-                    ...prev,
-                    images: {
-                      ...prev.images,
-                      cover: null,
-                    },
-                  }))
-                }}
-              />
-            ) : (
-              <p className="text-muted text-xs">{fieldsCopy.cover.emptyHint}</p>
-            )}
-          </div>
-
-          <div className="border-line space-y-3 border-t pt-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-ink text-xs font-medium">
-                {fieldsCopy.gallery.label}
-              </span>
-              <Button
-                variant="secondary"
-                size="xs"
-                onClick={handleAddGalleryImage}
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {fieldsCopy.gallery.addAction}
-              </Button>
-            </div>
-
-            {draft.images.gallery.length === 0 ? (
-              <p className="text-muted text-xs">
-                {fieldsCopy.gallery.emptyHint}
-              </p>
-            ) : (
-              <div className="space-y-3">
-                {draft.images.gallery.map((item, index) => (
-                  <ImageField
-                    key={index}
-                    idPrefix={`gallery-${index}`}
-                    heading={`${fieldsCopy.gallery.itemPrefix} ${index + 1}`}
-                    image={item}
-                    contentLocale={contentLocale}
-                    suggestedPath={getDefaultGalleryPath(draft.id, index)}
-                    srcError={errorMessage(`images.gallery.${index}.src`)}
-                    copy={fieldsCopy.image}
-                    onChange={(nextImg) =>
-                      handleGalleryItemChange(index, nextImg)
-                    }
-                    onRemove={() => handleGalleryItemRemove(index)}
-                  />
-                ))}
               </div>
-            )}
-          </div>
+            }
+          >
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <span className="text-ink block text-xs font-medium">
+                  {fieldsCopy.cover.label}
+                </span>
+                {draft.images.cover ? (
+                  <ImageField
+                    idPrefix="cover"
+                    image={draft.images.cover}
+                    contentLocale={contentLocale}
+                    suggestedPath={getDefaultCoverPath(draft.id)}
+                    srcError={errorMessage('images.cover.src')}
+                    copy={fieldsCopy.image}
+                    removeLabel={fieldsCopy.cover.removeAction}
+                    onChange={(nextCover) => {
+                      clearFieldError('images.cover.src')
+                      setDraft((prev) => ({
+                        ...prev,
+                        images: {
+                          ...prev.images,
+                          cover: nextCover,
+                        },
+                      }))
+                    }}
+                    onRemove={() => {
+                      clearFieldError('images.cover.src')
+                      setDraft((prev) => ({
+                        ...prev,
+                        images: {
+                          ...prev.images,
+                          cover: null,
+                        },
+                      }))
+                    }}
+                  />
+                ) : (
+                  <p className="text-muted text-xs">
+                    {fieldsCopy.cover.emptyHint}
+                  </p>
+                )}
+              </div>
+
+              <div className="border-line space-y-2 border-t pt-3.5">
+                <span className="text-ink block text-xs font-medium">
+                  {fieldsCopy.gallery.label} ({draft.images.gallery.length})
+                </span>
+                {draft.images.gallery.length === 0 ? (
+                  <p className="text-muted text-xs">
+                    {fieldsCopy.gallery.emptyHint}
+                  </p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {draft.images.gallery.map((item, index) => (
+                      <ImageField
+                        key={index}
+                        idPrefix={`gallery-${index}`}
+                        heading={`#${index + 1}`}
+                        image={item}
+                        contentLocale={contentLocale}
+                        suggestedPath={getDefaultGalleryPath(draft.id, index)}
+                        srcError={errorMessage(`images.gallery.${index}.src`)}
+                        copy={fieldsCopy.image}
+                        onChange={(nextImg) =>
+                          handleGalleryItemChange(index, nextImg)
+                        }
+                        onRemove={() => handleGalleryItemRemove(index)}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </Card>
         </div>
-      </Card>
 
-      <Card title={copy.sections.technologies}>
-        <TechnologiesEditor
-          technologies={draft.technologies}
-          copy={fieldsCopy.technologies}
-          onChange={(nextTechs) =>
-            updateDraft((prev) => ({ ...prev, technologies: nextTechs }))
-          }
-        />
-      </Card>
+        <div className="space-y-4 lg:col-span-4">
+          <Card title={copy.sections.identity}>
+            <div className="space-y-3.5">
+              <Field
+                label={fieldsCopy.id.label}
+                htmlFor="project-id"
+                required
+                hint={fieldsCopy.id.hint}
+                error={errorMessage('id')}
+                action={
+                  draft.title.pt.trim() || draft.title.en.trim() ? (
+                    <button
+                      type="button"
+                      onClick={handleSuggestIdFromTitle}
+                      className="text-brand inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium hover:underline"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      {fieldsCopy.id.suggestAction}
+                    </button>
+                  ) : null
+                }
+              >
+                <Input
+                  id="project-id"
+                  value={draft.id}
+                  onChange={(event) => {
+                    clearFieldError('id')
+                    setIdManuallyEdited(true)
+                    setDraft((prev) => ({ ...prev, id: event.target.value }))
+                  }}
+                  onBlur={handleIdBlur}
+                  placeholder={fieldsCopy.id.placeholder}
+                  invalid={Boolean(errors.id)}
+                  className="font-mono text-xs"
+                />
+              </Field>
 
-      <Card title={copy.sections.links}>
-        <LinksEditor
-          links={draft.links}
-          contentLocale={contentLocale}
-          errors={errors}
-          validationCopy={validationCopy}
-          copy={fieldsCopy.links}
-          onChange={(nextLinks) => {
-            setErrors((prev) => {
-              const cleaned = { ...prev }
-              for (const key of Object.keys(cleaned)) {
-                if (key.startsWith('links.')) delete cleaned[key]
+              {renamedPathsNotice && (
+                <div className="border-brand/30 bg-brand/10 text-brand flex items-start gap-2 rounded-md border px-3 py-2 text-[11px]">
+                  <FolderSync className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <span>{fieldsCopy.id.renamedNotice}</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3">
+                <Field
+                  label={fieldsCopy.category.label}
+                  htmlFor="project-category"
+                  required
+                  error={errorMessage('category')}
+                >
+                  <Select
+                    id="project-category"
+                    options={categoryOptions}
+                    value={draft.category}
+                    onChange={(event) => {
+                      clearFieldError('category')
+                      setDraft((prev) => ({
+                        ...prev,
+                        category: event.target.value,
+                      }))
+                    }}
+                    invalid={Boolean(errors.category)}
+                  />
+                </Field>
+
+                <Field
+                  label={fieldsCopy.status.label}
+                  htmlFor="project-status"
+                  required
+                  error={errorMessage('status')}
+                >
+                  <Select
+                    id="project-status"
+                    options={statusOptions}
+                    value={draft.status}
+                    onChange={(event) => {
+                      clearFieldError('status')
+                      setDraft((prev) => ({
+                        ...prev,
+                        status: event.target.value,
+                      }))
+                    }}
+                    invalid={Boolean(errors.status)}
+                  />
+                </Field>
+              </div>
+
+              <div className="grid grid-cols-[92px_1fr] gap-3">
+                <Field
+                  label={fieldsCopy.order.label}
+                  htmlFor="project-order"
+                  required
+                  error={errorMessage('order')}
+                >
+                  <Input
+                    id="project-order"
+                    type="number"
+                    step="1"
+                    value={draft.order}
+                    onChange={(event) => {
+                      clearFieldError('order')
+                      const raw = event.target.value
+                      setDraft((prev) => ({
+                        ...prev,
+                        order: raw === '' ? '' : Number(raw),
+                      }))
+                    }}
+                    invalid={Boolean(errors.order)}
+                    className="font-mono"
+                  />
+                </Field>
+
+                <Field label={fieldsCopy.client.label} htmlFor="project-client">
+                  <Input
+                    id="project-client"
+                    value={draft.client}
+                    onChange={(event) =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        client: event.target.value,
+                      }))
+                    }
+                    placeholder={fieldsCopy.client.placeholder}
+                  />
+                </Field>
+              </div>
+
+              <Toggle
+                id="project-featured"
+                checked={draft.featured}
+                onChange={(nextChecked) =>
+                  setDraft((prev) => ({ ...prev, featured: nextChecked }))
+                }
+                label={fieldsCopy.featured.label}
+                description={fieldsCopy.featured.description}
+              />
+            </div>
+          </Card>
+
+          <Card title={copy.sections.technologies}>
+            <TechnologiesEditor
+              technologies={draft.technologies}
+              copy={fieldsCopy.technologies}
+              onChange={(nextTechs) =>
+                setDraft((prev) => ({ ...prev, technologies: nextTechs }))
               }
-              return cleaned
-            })
-            updateDraft((prev) => ({ ...prev, links: nextLinks }))
-          }}
-        />
-      </Card>
+            />
+          </Card>
 
-      {Object.keys(errors).length > 0 && (
-        <div
-          role="alert"
-          className="border-danger/40 bg-danger/10 text-danger flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-medium"
-        >
-          <AlertTriangle className="h-4 w-4 shrink-0" />
-          <span>{validationCopy.summary}</span>
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div>
-          {savedNotice && (
-            <Badge variant="success">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {copy.actions.savedFeedback}
-            </Badge>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="secondary" onClick={onCancel}>
-            {copy.actions.cancel}
-          </Button>
-          <Button type="submit" variant="primary">
-            {mode === 'create'
-              ? copy.actions.saveCreate
-              : copy.actions.saveUpdate}
-          </Button>
+          <Card title={copy.sections.links}>
+            <LinksEditor
+              links={draft.links}
+              contentLocale={contentLocale}
+              errors={errors}
+              validationCopy={validationCopy}
+              copy={fieldsCopy.links}
+              onChange={(nextLinks) => {
+                setErrors((prev) => {
+                  const cleaned = { ...prev }
+                  for (const key of Object.keys(cleaned)) {
+                    if (key.startsWith('links.')) delete cleaned[key]
+                  }
+                  return cleaned
+                })
+                setDraft((prev) => ({ ...prev, links: nextLinks }))
+              }}
+            />
+          </Card>
         </div>
       </div>
     </form>

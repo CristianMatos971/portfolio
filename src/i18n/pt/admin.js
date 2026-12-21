@@ -18,6 +18,7 @@ export default {
       'Exporte o projects.json e substitua src/data/projects.json antes de fazer o commit.',
     exportedMessage:
       'Arquivo projects.json baixado! Substitua src/data/projects.json no projeto e faça o commit.',
+    savedMessage: 'Projeto salvo na sessão.',
   },
   list: {
     title: 'Catálogo de projetos',
@@ -27,6 +28,10 @@ export default {
     createFirst: 'Criar primeiro projeto',
     untitled: 'Projeto sem título',
     orderLabel: 'Ordem',
+    clientPrefix: 'Cliente:',
+    noCover: 'Sem capa',
+    imagesLabel: 'img',
+    linksLabel: 'links',
     missingEnBadge: 'EN pendente',
     moveUp: 'Mover projeto para cima',
     moveDown: 'Mover projeto para baixo',
@@ -34,6 +39,7 @@ export default {
     delete: 'Excluir',
   },
   editor: {
+    backToList: 'Projetos',
     emptySelectionTitle: 'Selecione ou crie um projeto',
     emptySelectionDescription:
       'Escolha um projeto na lista ao lado para editar ou clique em "Novo projeto".',
@@ -140,7 +146,7 @@ export default {
     actions: {
       saveCreate: 'Adicionar projeto',
       saveUpdate: 'Salvar alterações',
-      cancel: 'Fechar editor',
+      cancel: 'Cancelar',
       savedFeedback: 'Projeto salvo na lista da sessão.',
     },
   },

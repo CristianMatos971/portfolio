@@ -42,7 +42,7 @@ export function TechnologiesEditor({ technologies, copy, onChange }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       <div className="flex gap-2">
         <Input
           value={draftTech}
@@ -56,7 +56,7 @@ export function TechnologiesEditor({ technologies, copy, onChange }) {
           disabled={!draftTech.trim()}
           className="shrink-0"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-3.5 w-3.5" />
           {copy.addAction}
         </Button>
       </div>
@@ -64,18 +64,18 @@ export function TechnologiesEditor({ technologies, copy, onChange }) {
       {technologies.length === 0 ? (
         <p className="text-muted text-xs">{copy.emptyHint}</p>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {technologies.map((tech, index) => (
             <span
               key={`${tech}-${index}`}
-              className="border-line bg-canvas text-ink inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium"
+              className="border-line bg-canvas text-ink inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium"
             >
               {tech}
               <button
                 type="button"
                 onClick={() => handleRemove(index)}
                 aria-label={`${copy.removeAria}: ${tech}`}
-                className="text-muted hover:bg-surface-hover hover:text-danger cursor-pointer rounded-full p-0.5 transition-colors"
+                className="text-muted hover:bg-surface-hover hover:text-danger cursor-pointer rounded p-0.5 transition-colors"
               >
                 <X className="h-3 w-3" />
               </button>

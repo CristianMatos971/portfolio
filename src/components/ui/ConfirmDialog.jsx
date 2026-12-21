@@ -34,23 +34,25 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
-        className="border-line bg-surface w-full max-w-md rounded-2xl border p-6 shadow-xl"
+        className="border-line bg-surface w-full max-w-md overflow-hidden rounded-lg border shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <h3
-          id="confirm-dialog-title"
-          className="text-ink text-lg font-semibold"
-        >
-          {title}
-        </h3>
-        {description && (
-          <p className="text-muted mt-2 text-sm">{description}</p>
-        )}
-        <div className="mt-6 flex justify-end gap-2">
-          <Button variant="secondary" onClick={onCancel}>
+        <div className="p-5">
+          <h3
+            id="confirm-dialog-title"
+            className="text-ink text-base font-semibold"
+          >
+            {title}
+          </h3>
+          {description && (
+            <p className="text-muted mt-1.5 text-sm">{description}</p>
+          )}
+        </div>
+        <div className="border-line bg-canvas/40 flex justify-end gap-2 border-t px-5 py-3">
+          <Button variant="secondary" size="sm" onClick={onCancel}>
             {cancelLabel}
           </Button>
-          <Button variant={variant} onClick={onConfirm}>
+          <Button variant={variant} size="sm" onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </div>

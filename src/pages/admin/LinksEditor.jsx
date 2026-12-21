@@ -43,11 +43,11 @@ export function LinksEditor({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       {links.length === 0 ? (
         <p className="text-muted text-xs">{copy.emptyHint}</p>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {links.map((link, index) => {
             const labelErrorCode = errors[`links.${index}.label.pt`]
             const urlErrorCode = errors[`links.${index}.url`]
@@ -55,9 +55,9 @@ export function LinksEditor({
             return (
               <div
                 key={index}
-                className="border-line bg-canvas/50 space-y-3 rounded-xl border p-4"
+                className="border-line bg-canvas/40 space-y-2 rounded-md border p-2.5"
               >
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="flex items-start gap-2">
                   <Field
                     label={`${copy.labelField} (${contentLocale.toUpperCase()})`}
                     htmlFor={`link-${index}-label-${contentLocale}`}
@@ -67,6 +67,7 @@ export function LinksEditor({
                         ? validationCopy[labelErrorCode]
                         : undefined
                     }
+                    className="min-w-0 flex-1"
                   >
                     <Input
                       id={`link-${index}-label-${contentLocale}`}
@@ -83,45 +84,46 @@ export function LinksEditor({
                     />
                   </Field>
 
-                  <Field
-                    label={copy.urlField}
-                    htmlFor={`link-${index}-url`}
-                    required
-                    error={
-                      urlErrorCode ? validationCopy[urlErrorCode] : undefined
-                    }
-                  >
-                    <Input
-                      id={`link-${index}-url`}
-                      type="url"
-                      value={link.url}
-                      onChange={(event) =>
-                        handleUrlChange(index, event.target.value)
-                      }
-                      placeholder={copy.urlPlaceholder}
-                      invalid={Boolean(urlErrorCode)}
-                    />
-                  </Field>
-                </div>
-
-                <div className="flex justify-end">
                   <Button
                     variant="ghost"
                     size="xs"
                     onClick={() => handleRemove(index)}
+                    aria-label={copy.removeAction}
+                    title={copy.removeAction}
+                    className="mt-5.5 h-9 w-8 shrink-0 px-0"
                   >
                     <Trash2 className="text-danger h-3.5 w-3.5" />
-                    {copy.removeAction}
                   </Button>
                 </div>
+
+                <Field
+                  label={copy.urlField}
+                  htmlFor={`link-${index}-url`}
+                  required
+                  error={
+                    urlErrorCode ? validationCopy[urlErrorCode] : undefined
+                  }
+                >
+                  <Input
+                    id={`link-${index}-url`}
+                    type="url"
+                    value={link.url}
+                    onChange={(event) =>
+                      handleUrlChange(index, event.target.value)
+                    }
+                    placeholder={copy.urlPlaceholder}
+                    invalid={Boolean(urlErrorCode)}
+                    className="font-mono text-xs"
+                  />
+                </Field>
               </div>
             )
           })}
         </div>
       )}
 
-      <Button variant="secondary" size="sm" onClick={handleAdd}>
-        <Plus className="h-4 w-4" />
+      <Button variant="secondary" size="xs" onClick={handleAdd}>
+        <Plus className="h-3.5 w-3.5" />
         {copy.addAction}
       </Button>
     </div>

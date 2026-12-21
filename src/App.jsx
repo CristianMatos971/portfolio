@@ -36,16 +36,16 @@ function Home() {
         transition={{ duration: 0.4 }}
         className="max-w-lg text-center"
       >
-        <div className="border-line bg-surface text-brand mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border">
-          <FolderGit2 className="h-7 w-7" />
+        <div className="border-line bg-surface text-brand mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-lg border">
+          <FolderGit2 className="h-6 w-6" />
         </div>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           {t.home.title}
         </h1>
         <p className="text-muted mt-3">{t.home.description}</p>
         <div className="mt-6 flex justify-center">
-          <span className="border-line bg-surface text-muted inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm">
-            <FaGithub className="text-ink h-4 w-4" />
+          <span className="border-line bg-surface text-muted inline-flex items-center gap-2 rounded-md border px-3.5 py-1.5 text-xs font-medium">
+            <FaGithub className="text-ink h-3.5 w-3.5" />
             {t.home.badge}
           </span>
         </div>

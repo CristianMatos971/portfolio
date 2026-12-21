@@ -28,11 +28,11 @@ export function useProjectsAdmin() {
   const [lastExportedSnapshot, setLastExportedSnapshot] =
     useState(bundledSnapshot)
   const [justExported, setJustExported] = useState(false)
-  const [editorState, setEditorState] = useState(() =>
-    bundledProjects.length > 0
-      ? { mode: 'edit', editingId: bundledProjects[0].id }
-      : { mode: 'idle', editingId: null },
-  )
+  const [justSaved, setJustSaved] = useState(false)
+  const [editorState, setEditorState] = useState({
+    mode: 'idle',
+    editingId: null,
+  })
 
   const currentSnapshot = useMemo(
     () => serializeProjectsDocument(projects),
@@ -67,10 +67,12 @@ export function useProjectsAdmin() {
   }, [editorState, nextSuggestedOrder, projects])
 
   const startCreate = useCallback(() => {
+    setJustSaved(false)
     setEditorState({ mode: 'create', editingId: null })
   }, [])
 
   const startEdit = useCallback((projectId) => {
+    setJustSaved(false)
     setEditorState({ mode: 'edit', editingId: projectId })
   }, [])
 
@@ -95,8 +97,9 @@ export function useProjectsAdmin() {
             : [...prev, normalized]
         return sortProjects(nextList)
       })
-      setEditorState({ mode: 'edit', editingId: normalized.id })
+      setEditorState({ mode: 'idle', editingId: null })
       setJustExported(false)
+      setJustSaved(true)
 
       return {
         ok: true,
@@ -113,28 +116,28 @@ export function useProjectsAdmin() {
       prev.editingId === projectId ? { mode: 'idle', editingId: null } : prev,
     )
     setJustExported(false)
+    setJustSaved(false)
   }, [])
 
   const moveProject = useCallback((index, direction) => {
     setProjects((prev) => reorderProjects(prev, index, direction))
     setJustExported(false)
+    setJustSaved(false)
   }, [])
 
   const resetProjects = useCallback(() => {
     setProjects(bundledProjects)
     setLastExportedSnapshot(bundledSnapshot)
     setJustExported(false)
-    setEditorState(
-      bundledProjects.length > 0
-        ? { mode: 'edit', editingId: bundledProjects[0].id }
-        : { mode: 'idle', editingId: null },
-    )
+    setJustSaved(false)
+    setEditorState({ mode: 'idle', editingId: null })
   }, [bundledProjects, bundledSnapshot])
 
   const exportProjects = useCallback(() => {
     downloadJsonFile('projects.json', currentSnapshot)
     setLastExportedSnapshot(currentSnapshot)
     setJustExported(true)
+    setJustSaved(false)
   }, [currentSnapshot])
 
   return {
@@ -145,6 +148,7 @@ export function useProjectsAdmin() {
     hasUnexportedChanges,
     canReset,
     justExported,
+    justSaved,
     startCreate,
     startEdit,
     closeEditor,
