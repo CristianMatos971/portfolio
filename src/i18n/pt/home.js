@@ -1,11 +1,11 @@
 export default {
   meta: {
-    title: '[SEU NOME] — Portfólio',
+    title: 'Cristian Matos | Portfólio',
   },
   brand: {
-    name: '[SEU NOME]',
-    monogram: 'SN',
-    location: '[SUA CIDADE, BR]',
+    name: 'Cristian Matos',
+    monogram: 'CM',
+    location: 'Dourados/MS, BR',
     status: 'Disponível para novos projetos',
   },
   nav: {
@@ -19,32 +19,32 @@ export default {
     adminDev: 'Admin',
   },
   hero: {
-    eyebrow: 'OLÁ, EU SOU',
-    name: '[SEU NOME]',
-    lead: 'Desenvolvedor focado em criar experiências digitais funcionais, modernas e bem construídas.',
-    supporting: 'Transformando ideias em soluções digitais com atenção à experiência, qualidade e detalhes.',
+    eyebrow: 'DESENVOLVEDOR FULL-STACK',
+    name: 'Cristian Matos',
+    lead: 'Sistemas web claros, rápidos e bem construídos em todas as camadas.',
+    supporting: 'Desenvolvimento full-stack com atenção prática a estrutura, uso e manutenção.',
     primaryCta: 'Ver projetos',
     secondaryCta: 'Sobre mim',
   },
   about: {
     eyebrow: '01 / SOBRE',
     heading: 'Um pouco sobre mim.',
-    body: 'Sou um desenvolvedor interessado em tecnologia, desenvolvimento de software e criação de experiências digitais. Gosto de transformar ideias em soluções práticas, explorando novas ferramentas e buscando melhorar continuamente a qualidade do que construo.',
+    body: 'Trabalho como desenvolvedor full-stack mantendo e evoluindo aplicações web em produção com Vue e Laravel. Tenho interesse em entender o sistema como um todo, conectando um back-end consistente a interfaces rápidas e sem excessos.',
     secondaryBody:
-      'Valorizo código legível, interfaces claras e decisões simples que envelhecem bem — equilibrando engenharia sólida com cuidado visual.',
-    focusTitle: 'Áreas de interesse & stack',
+      'Em paralelo, desenvolvo projetos próprios com Java (Spring Boot) e React para testar ideias, experimentar ferramentas novas e melhorar continuamente a qualidade do código que entrego.',
+    focusTitle: 'Stack & ferramentas',
     groups: [
       {
-        title: 'Interfaces & Web',
-        items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Next.js'],
+        title: 'Front-End',
+        items: ['Vue.js', 'React', 'TypeScript', 'Tailwind CSS', 'Bootstrap', 'jQuery', 'Vite'],
       },
       {
-        title: 'Sistemas & Back-End',
-        items: ['Node.js', 'REST API', 'PostgreSQL', 'Git', 'Docker'],
+        title: 'Back-End',
+        items: ['PHP', 'Laravel', 'Java', 'Spring Boot', 'REST API'],
       },
       {
-        title: 'Experimentos & Jogos',
-        items: ['Godot', 'GDScript', 'WebGL', 'Figma'],
+        title: 'Dados & Infraestrutura',
+        items: ['PostgreSQL', 'Docker', 'Git', 'WebGL'],
       },
     ],
   },
@@ -54,7 +54,7 @@ export default {
     supporting: 'Uma seleção de projetos, experimentos e soluções que desenvolvi.',
     featuredLabel: 'Destaque',
     exploreCta: 'Explorar projeto',
-    empty: 'Nenhum projeto publicado ainda.',
+    empty: 'Nenhum projeto disponível ainda.',
     modal: {
       close: 'Fechar detalhes do projeto',
       client: 'Contexto',
@@ -66,27 +66,27 @@ export default {
   contact: {
     eyebrow: '03 / CONTATO',
     heading: 'Vamos construir algo juntos?',
-    supporting: 'Estou aberto a conversar sobre oportunidades, projetos e ideias interessantes.',
+    supporting: 'Aberto a conversar sobre vagas, projetos ou trocar ideia sobre desenvolvimento web.',
     channels: [
       {
         id: 'email',
         label: 'Email',
-        value: 'seu.email@exemplo.com',
-        href: 'mailto:seu.email@exemplo.com',
+        value: 'cristianernandes971@gmail.com',
+        href: 'mailto:cristianernandes971@gmail.com',
         external: false,
       },
       {
         id: 'github',
         label: 'GitHub',
-        value: 'github.com/seu-usuario',
-        href: 'https://github.com/seu-usuario',
+        value: 'github.com/CristianMatos971',
+        href: 'https://github.com/CristianMatos971',
         external: true,
       },
       {
         id: 'linkedin',
         label: 'LinkedIn',
-        value: 'linkedin.com/in/seu-usuario',
-        href: 'https://linkedin.com/in/seu-usuario',
+        value: 'linkedin.com/in/cristian-e-f-matos',
+        href: 'https://www.linkedin.com/in/cristian-e-f-matos-342371351/',
         external: true,
       },
     ],
@@ -95,9 +95,8 @@ export default {
     backToTop: 'Voltar ao topo',
     rights: 'Todos os direitos reservados.',
   },
-  // Kept for compatibility with existing keys
-  title: '[SEU NOME]',
-  description: 'Desenvolvedor focado em criar experiências digitais funcionais, modernas e bem construídas.',
+  title: 'Cristian Matos',
+  description: 'Sistemas web claros, rápidos e bem construídos em todas as camadas.',
   badge: 'Disponível para novos projetos',
   adminLink: 'Gerenciar projetos (Dev)',
 }

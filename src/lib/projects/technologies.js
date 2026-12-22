@@ -30,6 +30,8 @@ export const TECHNOLOGIES = Object.freeze([
   { id: 'angular', label: 'Angular', group: 'frontend' },
   { id: 'astro', label: 'Astro', group: 'frontend' },
   { id: 'tailwindcss', label: 'Tailwind CSS', group: 'frontend' },
+  { id: 'bootstrap', label: 'Bootstrap', group: 'frontend' },
+  { id: 'jquery', label: 'jQuery', group: 'frontend' },
   { id: 'sass', label: 'Sass', group: 'frontend' },
   { id: 'react-router', label: 'React Router', group: 'frontend' },
   { id: 'motion', label: 'Motion', group: 'frontend' },
