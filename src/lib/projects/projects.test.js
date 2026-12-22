@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { createEmptyProject, rewriteProjectImagePaths, slugify } from './schema.js'
 import {
-  createEmptyProject,
-  rewriteProjectImagePaths,
-  slugify,
-} from './schema.js'
-import {
+  getVisibleProjects,
   normalizeProject,
   reorderProjects,
   serializeProjectsDocument,
@@ -38,10 +35,7 @@ function makeValidProject(overrides = {}) {
 
 describe('projects schema helpers', () => {
   it('slugifies accented Portuguese titles into kebab-case', () => {
-    assert.equal(
-      slugify('Meu Portfólio & Automação 2026!'),
-      'meu-portfolio-automacao-2026',
-    )
+    assert.equal(slugify('Meu Portfólio & Automação 2026!'), 'meu-portfolio-automacao-2026')
     assert.equal(slugify('  ---Ação Rápida---  '), 'acao-rapida')
     assert.equal(slugify(''), '')
   })
@@ -67,18 +61,11 @@ describe('projects schema helpers', () => {
       },
     })
 
-    const { project: updated, rewrittenCount } = rewriteProjectImagePaths(
-      project,
-      'old-slug',
-      'new-slug',
-    )
+    const { project: updated, rewrittenCount } = rewriteProjectImagePaths(project, 'old-slug', 'new-slug')
 
     assert.equal(rewrittenCount, 2)
     assert.equal(updated.images.cover.src, '/projects/new-slug/cover.png')
-    assert.equal(
-      updated.images.gallery[0].src,
-      '/projects/new-slug/screen-1.png',
-    )
+    assert.equal(updated.images.gallery[0].src, '/projects/new-slug/screen-1.png')
     assert.equal(updated.images.gallery[1].src, '/projects/shared/common.png')
   })
 })
@@ -90,10 +77,7 @@ describe('projects validation and warnings', () => {
     assert.equal(isValidSlug('-leading'), false)
 
     assert.equal(isValidProjectImagePath('/projects/game/cover.png'), true)
-    assert.equal(
-      isValidProjectImagePath('/projects/game/sub/level-1.png'),
-      true,
-    )
+    assert.equal(isValidProjectImagePath('/projects/game/sub/level-1.png'), true)
     assert.equal(isValidProjectImagePath('https://example.com/a.png'), false)
     assert.equal(isValidProjectImagePath('/projects/game/cover.jpg'), false)
     assert.equal(isValidProjectImagePath('/projects/../secret.png'), false)
@@ -113,19 +97,11 @@ describe('projects validation and warnings', () => {
 
   it('reports duplicate ids on create but allows keeping own id on edit', () => {
     const existing = [makeValidProject({ id: 'taken-id' })]
-    const duplicate = validateProject(
-      makeValidProject({ id: 'taken-id' }),
-      existing,
-      null,
-    )
+    const duplicate = validateProject(makeValidProject({ id: 'taken-id' }), existing, null)
     assert.equal(duplicate.valid, false)
     assert.equal(duplicate.errors.id, 'idDuplicate')
 
-    const editingSelf = validateProject(
-      makeValidProject({ id: 'taken-id' }),
-      existing,
-      'taken-id',
-    )
+    const editingSelf = validateProject(makeValidProject({ id: 'taken-id' }), existing, 'taken-id')
     assert.equal(editingSelf.valid, true)
   })
 
@@ -175,9 +151,7 @@ describe('projects validation and warnings', () => {
       status: 'published',
       description: { pt: 'Texto em PT', en: '' },
     })
-    assert.deepEqual(getProjectWarnings(publishedMissingEn), [
-      'missingEnglishTranslations',
-    ])
+    assert.deepEqual(getProjectWarnings(publishedMissingEn), ['missingEnglishTranslations'])
 
     const draftMissingEn = makeValidProject({
       status: 'draft',
@@ -242,6 +216,25 @@ describe('projects serialization and ordering', () => {
     assert.deepEqual(
       parsed.projects.map((p) => p.id),
       ['first', 'second'],
+    )
+  })
+
+  it('returns published and draft projects excluding archived, with featured first', () => {
+    const doc = {
+      schemaVersion: 1,
+      projects: [
+        makeValidProject({ id: 'archived-feat', status: 'archived', featured: true, order: 1 }),
+        makeValidProject({ id: 'regular-1', status: 'published', featured: false, order: 1 }),
+        makeValidProject({ id: 'draft-feat', status: 'draft', featured: true, order: 3 }),
+        makeValidProject({ id: 'pub-feat', status: 'published', featured: true, order: 2 }),
+        makeValidProject({ id: 'draft-regular', status: 'draft', featured: false, order: 2 }),
+      ],
+    }
+
+    const visible = getVisibleProjects(doc)
+    assert.deepEqual(
+      visible.map((p) => p.id),
+      ['pub-feat', 'draft-feat', 'regular-1', 'draft-regular'],
     )
   })
 })

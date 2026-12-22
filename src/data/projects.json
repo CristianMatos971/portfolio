@@ -62,6 +62,164 @@
       ],
       "featured": true,
       "order": 1
+    },
+    {
+      "id": "sample-atlas-finance",
+      "title": {
+        "pt": "Atlas Finance",
+        "en": "Atlas Finance"
+      },
+      "subtitle": {
+        "pt": "Painel de finanças pessoais com resumos mensais, categorização de lançamentos e visão clara de fluxo de caixa",
+        "en": "Personal finance dashboard with monthly summaries, transaction categorization, and clear cash-flow insights"
+      },
+      "description": {
+        "pt": "## Visão geral\n\n**Atlas Finance** é uma aplicação web focada em clareza financeira: reúne contas, metas e lançamentos em uma interface enxuta, priorizando leitura rápida e controle diário.\n\n### Destaques\n\n- Resumos mensais de receitas, despesas e saldo projetado com filtros por período.\n- Registro ágil de transações com categorização automática e busca instantânea.\n- Arquitetura full-stack com API REST tipada e persistência relacional.",
+        "en": "## Overview\n\n**Atlas Finance** is a web application focused on financial clarity, bringing accounts, goals, and transactions together in a streamlined interface.\n\n### Highlights\n\n- Monthly income, expense, and projected balance summaries with period filters.\n- Fast transaction entry with categorization and instant search.\n- Full-stack architecture with a typed REST API and relational persistence."
+      },
+      "category": "fullstack",
+      "client": "[EXEMPLO] Projeto fictício",
+      "status": "published",
+      "technologies": ["react", "typescript", "tailwindcss", "nodejs", "postgresql"],
+      "images": {
+        "cover": {
+          "src": "/projects/sample-atlas-finance/cover.png",
+          "alt": {
+            "pt": "Interface principal do painel financeiro Atlas Finance",
+            "en": "Main dashboard interface of Atlas Finance"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/sample-atlas-finance/gallery-1.png",
+            "alt": {
+              "pt": "Visão analítica de despesas por categoria no Atlas Finance",
+              "en": "Category expense analytics view in Atlas Finance"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Ver demonstração",
+            "en": "Live demo"
+          },
+          "url": "https://example.com/atlas-finance"
+        },
+        {
+          "label": {
+            "pt": "Repositório",
+            "en": "Repository"
+          },
+          "url": "https://github.com/example/atlas-finance"
+        }
+      ],
+      "featured": true,
+      "order": 2
+    },
+    {
+      "id": "sample-forma-studio",
+      "title": {
+        "pt": "Forma Studio",
+        "en": "Forma Studio"
+      },
+      "subtitle": {
+        "pt": "Site institucional editorial para um estúdio criativo de design, com ritmo tipográfico e transições sutis",
+        "en": "Editorial landing page for a creative design studio featuring crisp typography and subtle motion"
+      },
+      "description": {
+        "pt": "## Visão geral\n\n**Forma Studio** explora composição editorial, contraste refinado e hierarquia tipográfica para apresentar o portfólio de um estúdio de design digital.\n\n### Destaques\n\n- Grade assimétrica com foco em fotografia, espaço negativo e leitura confortável.\n- Microinterações contidas com respeito a `prefers-reduced-motion`.\n- Desempenho otimizado para carregamento imediato em desktop e mobile.",
+        "en": "## Overview\n\n**Forma Studio** explores editorial composition, refined contrast, and typographic hierarchy for a digital design studio.\n\n### Highlights\n\n- Asymmetric grid focused on imagery, negative space, and comfortable reading.\n- Restrained micro-interactions respecting `prefers-reduced-motion`.\n- Tuned for fast initial load across desktop and mobile."
+      },
+      "category": "design",
+      "client": "[EXEMPLO] Projeto fictício",
+      "status": "published",
+      "technologies": ["nextjs", "tailwindcss", "motion", "figma"],
+      "images": {
+        "cover": {
+          "src": "/projects/sample-forma-studio/cover.png",
+          "alt": {
+            "pt": "Página inicial editorial do Forma Studio",
+            "en": "Editorial homepage of Forma Studio"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/sample-forma-studio/gallery-1.png",
+            "alt": {
+              "pt": "Grade de estudos de caso do Forma Studio",
+              "en": "Case study grid in Forma Studio"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Visitar site",
+            "en": "Visit site"
+          },
+          "url": "https://example.com/forma-studio"
+        }
+      ],
+      "featured": true,
+      "order": 3
+    },
+    {
+      "id": "sample-taskflow",
+      "title": {
+        "pt": "Taskflow",
+        "en": "Taskflow"
+      },
+      "subtitle": {
+        "pt": "Interface minimalista de organização de tarefas e ciclos semanais com foco em velocidade e teclado",
+        "en": "Minimal task and weekly cycle workspace built for speed and keyboard-first workflows"
+      },
+      "description": {
+        "pt": "## Visão geral\n\n**Taskflow** é um ambiente de produtividade desenhado para equipes pequenas acompanharem entregas semanais sem ruído visual.\n\n### Destaques\n\n- Visualizações alternáveis entre lista compacta e quadro de ciclos.\n- Atalhos de teclado para criar, priorizar e concluir tarefas rapidamente.\n- Sincronização em tempo real com estado otimista na interface.",
+        "en": "## Overview\n\n**Taskflow** is a productivity workspace designed for small teams tracking weekly deliverables without visual noise.\n\n### Highlights\n\n- Switchable compact list and cycle board views.\n- Keyboard shortcuts to create, prioritize, and complete tasks quickly.\n- Real-time synchronization with optimistic UI updates."
+      },
+      "category": "web",
+      "client": "[EXEMPLO] Projeto fictício",
+      "status": "published",
+      "technologies": ["react", "vite", "tailwindcss", "supabase"],
+      "images": {
+        "cover": {
+          "src": "/projects/sample-taskflow/cover.png",
+          "alt": {
+            "pt": "Área de trabalho principal do gerenciador de tarefas Taskflow",
+            "en": "Main workspace of Taskflow task manager"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/sample-taskflow/gallery-1.png",
+            "alt": {
+              "pt": "Quadro de ciclos semanais no Taskflow",
+              "en": "Weekly cycle board in Taskflow"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Ver demonstração",
+            "en": "Live demo"
+          },
+          "url": "https://example.com/taskflow"
+        },
+        {
+          "label": {
+            "pt": "Código-fonte",
+            "en": "Source code"
+          },
+          "url": "https://github.com/example/taskflow"
+        }
+      ],
+      "featured": false,
+      "order": 4
     }
   ]
 }
