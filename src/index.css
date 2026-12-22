@@ -4,13 +4,15 @@
 
 :root {
   color-scheme: light;
-  --canvas: #e2e8f0;
-  --surface: #f8fafc;
-  --surface-hover: #edf2f7;
-  --line: #cbd5e1;
+  --canvas: #f6f8fb;
+  --surface: #ffffff;
+  --surface-elevated: #eef2f7;
+  --surface-hover: #e5ebf3;
+  --line: #d5dee8;
   --ink: #0f172a;
   --muted: #475569;
-  --brand: #0369a1;
+  --subtle: #64748b;
+  --brand: #1d4ed8;
   --success: #047857;
   --warning: #b45309;
   --danger: #be123c;
@@ -18,13 +20,15 @@
 
 .dark {
   color-scheme: dark;
-  --canvas: #020617;
-  --surface: #0f172a;
-  --surface-hover: #1e293b;
-  --line: #1e293b;
+  --canvas: #0b0f14;
+  --surface: #111821;
+  --surface-elevated: #151e29;
+  --surface-hover: #192330;
+  --line: #263342;
   --ink: #f1f5f9;
-  --muted: #94a3b8;
-  --brand: #38bdf8;
+  --muted: #9aa8b8;
+  --subtle: #6f8092;
+  --brand: #72a7ff;
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #fb7185;
@@ -33,18 +37,35 @@
 @theme inline {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-hover: var(--surface-hover);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-brand: var(--brand);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-canvas text-ink antialiased;
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 }
