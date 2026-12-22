@@ -1,8 +1,4 @@
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS_SCHEMA_VERSION,
-  PROJECT_STATUSES,
-} from './schema.js'
+import { PROJECT_CATEGORIES, PROJECTS_SCHEMA_VERSION, PROJECT_STATUSES } from './schema.js'
 import { isBlankCover } from './validation.js'
 
 export function normalizeLocalizedText(value) {
@@ -35,9 +31,7 @@ export function normalizeProject(project) {
     : []
 
   const rawTechnologies = Array.isArray(project?.technologies)
-    ? project.technologies
-        .map((tech) => String(tech ?? '').trim())
-        .filter((tech) => tech.length > 0)
+    ? project.technologies.map((tech) => String(tech ?? '').trim()).filter((tech) => tech.length > 0)
     : []
   const technologies = [...new Set(rawTechnologies)]
 
@@ -48,13 +42,9 @@ export function normalizeProject(project) {
     title: normalizeLocalizedText(project?.title),
     subtitle: normalizeLocalizedText(project?.subtitle),
     description: normalizeLocalizedText(project?.description),
-    category: PROJECT_CATEGORIES.includes(project?.category)
-      ? project.category
-      : PROJECT_CATEGORIES[0],
+    category: PROJECT_CATEGORIES.includes(project?.category) ? project.category : PROJECT_CATEGORIES[0],
     client: String(project?.client ?? '').trim(),
-    status: PROJECT_STATUSES.includes(project?.status)
-      ? project.status
-      : PROJECT_STATUSES[0],
+    status: PROJECT_STATUSES.includes(project?.status) ? project.status : PROJECT_STATUSES[0],
     technologies,
     images: {
       cover,
@@ -77,12 +67,7 @@ export function sortProjects(projects) {
 export function reorderProjects(projects, fromIndex, direction) {
   const sorted = sortProjects(projects)
   const targetIndex = direction === 'up' ? fromIndex - 1 : fromIndex + 1
-  if (
-    fromIndex < 0 ||
-    fromIndex >= sorted.length ||
-    targetIndex < 0 ||
-    targetIndex >= sorted.length
-  ) {
+  if (fromIndex < 0 || fromIndex >= sorted.length || targetIndex < 0 || targetIndex >= sorted.length) {
     return sorted
   }
 
@@ -95,16 +80,22 @@ export function reorderProjects(projects, fromIndex, direction) {
 }
 
 export function parseInitialProjects(documentData) {
-  const list = Array.isArray(documentData?.projects)
-    ? documentData.projects
-    : []
+  const list = Array.isArray(documentData?.projects) ? documentData.projects : []
   return sortProjects(list.map((project) => normalizeProject(project)))
 }
 
+export function getVisibleProjects(documentData) {
+  return parseInitialProjects(documentData)
+    .filter((project) => project.status !== 'archived')
+    .sort((a, b) => {
+      if (a.featured !== b.featured) return a.featured ? -1 : 1
+      if (a.order !== b.order) return a.order - b.order
+      return a.id.localeCompare(b.id)
+    })
+}
+
 export function serializeProjectsDocument(projects) {
-  const normalized = sortProjects(
-    projects.map((project) => normalizeProject(project)),
-  )
+  const normalized = sortProjects(projects.map((project) => normalizeProject(project)))
   return `${JSON.stringify(
     {
       schemaVersion: PROJECTS_SCHEMA_VERSION,
