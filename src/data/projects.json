@@ -2,44 +2,54 @@
   "schemaVersion": 1,
   "projects": [
     {
-      "id": "nebula-drifter",
+      "id": "conquer-quest",
       "title": {
-        "pt": "Nebula Drifter",
-        "en": "Nebula Drifter"
+        "pt": "ConquerQuest",
+        "en": "ConquerQuest"
       },
       "subtitle": {
-        "pt": "Jogo roguelite espacial 2D com física vetorial e setores procedurais",
-        "en": "2D space roguelite featuring vector physics and procedural sectors"
+        "pt": "Protótipo de jogo 2D de sobrevivência multiplayer no navegador com arquitetura ECS no servidor",
+        "en": "2D online survival browser game prototype powered by a server-side ECS architecture"
       },
       "description": {
-        "pt": "## Visão geral\n\n**Nebula Drifter** é um protótipo jogável de exploração e combate espacial focado em controle de inércia, gerenciamento de energia e construção modular de naves.\n\n### Principais recursos\n\n- Geração procedural de setores com eventos dinâmicos e anomalias gravitacionais.\n- Editor modular de armamentos, propulsores e escudos reativos.\n- Telemetria de desempenho rodando a `60 FPS` constantes no navegador.",
-        "en": "## Overview\n\n**Nebula Drifter** is a playable space exploration and combat prototype focused on inertia control, power routing, and modular ship building.\n\n### Key features\n\n- Procedural sector generation with dynamic events and gravitational anomalies.\n- Modular loadout editor for weapons, thrusters, and reactive shields.\n- Performance telemetry running at a locked `60 FPS` in the browser."
+        "pt": "## Visão geral\n\nProtótipo pessoal de jogo 2D multiplayer de sobrevivência desenvolvido para explorar arquitetura de jogos em tempo real com **Spring Boot** no servidor e **React** no cliente.\n\n### Principais recursos\n\n- **Arquitetura ECS (Entity Component System)** no backend com sistemas de física, movimento, IA de mobs, crafting, inventário, sobrevivência e pontuação.\n- **Geração procedural de mapa**, streaming de regiões e comunicação em tempo real via **WebSockets** com o servidor como fonte única de verdade.\n- Interface de jogo em **React + Tailwind CSS** com HUD de inventário, equipamentos, menu de crafting, minimapa e chat.\n\n### Observação sobre o deploy\n\nA demonstração online exibe apenas o **frontend**, pois o servidor multiplayer foi desativado.",
+        "en": "## Overview\n\nPersonal 2D multiplayer survival game prototype built to explore real-time game server architecture with **Spring Boot** on the backend and **React** on the client.\n\n### Key features\n\n- Server-side **ECS (Entity Component System)** handling physics, movement, mob AI, crafting, inventory, survival stats, and leaderboards.\n- **Procedural map generation**, world streaming, and real-time **WebSocket** synchronization with the backend as the single source of truth.\n- Game UI in **React + Tailwind CSS** featuring inventory, equipment HUD, crafting menu, minimap, and in-game chat.\n\n### Deployment note\n\nThe online preview currently serves the **frontend only**, as the multiplayer backend server has been shut down."
       },
       "category": "game-dev",
-      "client": "Estúdio Orbital (Demo)",
-      "status": "published",
-      "technologies": ["godot", "gdscript", "webgl", "aseprite"],
+      "client": "",
+      "status": "draft",
+      "technologies": [
+        "react",
+        "javascript",
+        "pixijs",
+        "tailwindcss",
+        "vite",
+        "java",
+        "spring",
+        "postgresql",
+        "docker"
+      ],
       "images": {
         "cover": {
-          "src": "/projects/nebula-drifter/cover.png",
+          "src": "/projects/conquer-quest/cover.png",
           "alt": {
-            "pt": "Tela título de Nebula Drifter com nave em órbita",
-            "en": "Nebula Drifter title screen showing an orbiting ship"
+            "pt": "Gameplay 2D do ConquerQuest mostrando o mapa, personagem e HUD",
+            "en": "2D gameplay of ConquerQuest showing the map, character, and HUD"
           }
         },
         "gallery": [
           {
-            "src": "/projects/nebula-drifter/gallery-1.png",
+            "src": "/projects/conquer-quest/gallery-1.png",
             "alt": {
-              "pt": "Combate espacial no Setor Alfa com indicadores de escudo",
-              "en": "Space combat in Sector Alpha with shield indicators"
+              "pt": "Menu de crafting, inventário e equipamentos do ConquerQuest",
+              "en": "Crafting menu, inventory, and equipment screen in ConquerQuest"
             }
           },
           {
-            "src": "/projects/nebula-drifter/gallery-2.png",
+            "src": "/projects/conquer-quest/gallery-2.png",
             "alt": {
-              "pt": "Interface do editor modular de equipamentos da nave",
-              "en": "Modular ship loadout editor interface"
+              "pt": "Exploração do mapa procedural e interação com entidades do mundo",
+              "en": "Procedural map exploration and world entity interaction"
             }
           }
         ]
@@ -47,54 +57,77 @@
       "links": [
         {
           "label": {
-            "pt": "Jogar demo (itch.io)",
-            "en": "Play demo (itch.io)"
+            "pt": "Ver frontend (demo)",
+            "en": "Frontend preview"
           },
-          "url": "https://itch.io"
+          "url": "https://conquerquest-frontend.onrender.com/"
         },
         {
           "label": {
             "pt": "Código-fonte",
             "en": "Source code"
           },
-          "url": "https://github.com"
+          "url": "https://github.com/CristianMatos971/webgame-react_springboot"
         }
       ],
-      "featured": true,
+      "featured": false,
       "order": 1
     },
     {
-      "id": "sample-atlas-finance",
+      "id": "local-online-commerce",
       "title": {
-        "pt": "Atlas Finance",
-        "en": "Atlas Finance"
+        "pt": "LocalOnlineCommerce",
+        "en": "LocalOnlineCommerce"
       },
       "subtitle": {
-        "pt": "Painel de finanças pessoais com resumos mensais, categorização de lançamentos e visão clara de fluxo de caixa",
-        "en": "Personal finance dashboard with monthly summaries, transaction categorization, and clear cash-flow insights"
+        "pt": "E-commerce full-stack voltado para entrega local rápida com pagamento via Pix e painel administrativo",
+        "en": "Full-stack e-commerce MVP focused on fast local delivery with Pix checkout and an admin dashboard"
       },
       "description": {
-        "pt": "## Visão geral\n\n**Atlas Finance** é uma aplicação web focada em clareza financeira: reúne contas, metas e lançamentos em uma interface enxuta, priorizando leitura rápida e controle diário.\n\n### Destaques\n\n- Resumos mensais de receitas, despesas e saldo projetado com filtros por período.\n- Registro ágil de transações com categorização automática e busca instantânea.\n- Arquitetura full-stack com API REST tipada e persistência relacional.",
-        "en": "## Overview\n\n**Atlas Finance** is a web application focused on financial clarity, bringing accounts, goals, and transactions together in a streamlined interface.\n\n### Highlights\n\n- Monthly income, expense, and projected balance summaries with period filters.\n- Fast transaction entry with categorization and instant search.\n- Full-stack architecture with a typed REST API and relational persistence."
+        "pt": "## Visão geral\n\nMVP de e-commerce full-stack criado como projeto de estudo para validar um fluxo simples de compras com entrega local, separando claramente a experiência do cliente e o painel administrativo.\n\n### Principais recursos\n\n- Catálogo com busca, paginação, página de detalhes do produto e carrinho de compras.\n- Integração com **Mercado Pago** para geração de QR Code Pix, código copia-e-cola e atualização automática de pedido via webhook.\n- Painel administrativo protegido por **JWT** (Spring Security) para gestão de produtos, upload de imagens no **Cloudinary** e controle de status de pedidos.\n- Ambiente containerizado com Docker Compose, API REST em **Java 21 / Spring Boot** e persistência em **PostgreSQL**.",
+        "en": "## Overview\n\nFull-stack e-commerce MVP built as a study project to validate a frictionless local-delivery shopping flow, with clear separation between customer checkout and store administration.\n\n### Key features\n\n- Product catalog with search, pagination, product details, and shopping cart.\n- **Mercado Pago** integration for Pix QR code checkout and automatic order status updates via webhooks.\n- Admin dashboard secured with **JWT** (Spring Security) for product CRUD, **Cloudinary** image uploads, and order status tracking.\n- Containerized setup with Docker Compose, **Java 21 / Spring Boot** REST API, and **PostgreSQL**."
       },
       "category": "fullstack",
-      "client": "[EXEMPLO] Projeto fictício",
+      "client": "",
       "status": "published",
-      "technologies": ["react", "typescript", "tailwindcss", "nodejs", "postgresql"],
+      "technologies": [
+        "react",
+        "typescript",
+        "tailwindcss",
+        "vite",
+        "java",
+        "spring",
+        "postgresql",
+        "docker"
+      ],
       "images": {
         "cover": {
-          "src": "/projects/sample-atlas-finance/cover.png",
+          "src": "/projects/local-online-commerce/cover.png",
           "alt": {
-            "pt": "Interface principal do painel financeiro Atlas Finance",
-            "en": "Main dashboard interface of Atlas Finance"
+            "pt": "Página inicial do LocalOnlineCommerce exibindo o catálogo de produtos",
+            "en": "LocalOnlineCommerce homepage showing the product catalog"
           }
         },
         "gallery": [
           {
-            "src": "/projects/sample-atlas-finance/gallery-1.png",
+            "src": "/projects/local-online-commerce/gallery-1.png",
             "alt": {
-              "pt": "Visão analítica de despesas por categoria no Atlas Finance",
-              "en": "Category expense analytics view in Atlas Finance"
+              "pt": "Fluxo de checkout com carrinho e instruções de pagamento via Pix",
+              "en": "Checkout flow with cart summary and Pix payment instructions"
+            }
+          },
+          {
+            "src": "/projects/local-online-commerce/gallery-2.png",
+            "alt": {
+              "pt": "Painel administrativo para gerenciamento de produtos e pedidos",
+              "en": "Admin dashboard for managing products and incoming orders"
+            }
+          },
+          {
+            "src": "/projects/local-online-commerce/gallery-3.png",
+            "alt": {
+              "pt": "Detalhamento adicional do fluxo de compras e pedidos no LocalOnlineCommerce",
+              "en": "Additional view of the shopping and order management flow in LocalOnlineCommerce"
             }
           }
         ]
@@ -102,102 +135,62 @@
       "links": [
         {
           "label": {
-            "pt": "Ver demonstração",
-            "en": "Live demo"
+            "pt": "Código-fonte",
+            "en": "Source code"
           },
-          "url": "https://example.com/atlas-finance"
-        },
-        {
-          "label": {
-            "pt": "Repositório",
-            "en": "Repository"
-          },
-          "url": "https://github.com/example/atlas-finance"
+          "url": "https://github.com/CristianMatos971/local-online-commerce"
         }
       ],
       "featured": true,
       "order": 2
     },
     {
-      "id": "sample-forma-studio",
+      "id": "springboot-habit-tracker",
       "title": {
-        "pt": "Forma Studio",
-        "en": "Forma Studio"
+        "pt": "HabitTracker & Pomodoro",
+        "en": "HabitTracker & Pomodoro"
       },
       "subtitle": {
-        "pt": "Site institucional editorial para um estúdio criativo de design, com ritmo tipográfico e transições sutis",
-        "en": "Editorial landing page for a creative design studio featuring crisp typography and subtle motion"
+        "pt": "Aplicação de produtividade unindo timer Pomodoro, rastreamento de hábitos com mapa de consistência e tarefas diárias",
+        "en": "Productivity web app combining a Pomodoro focus timer, habit tracking with a consistency heatmap, and daily tasks"
       },
       "description": {
-        "pt": "## Visão geral\n\n**Forma Studio** explora composição editorial, contraste refinado e hierarquia tipográfica para apresentar o portfólio de um estúdio de design digital.\n\n### Destaques\n\n- Grade assimétrica com foco em fotografia, espaço negativo e leitura confortável.\n- Microinterações contidas com respeito a `prefers-reduced-motion`.\n- Desempenho otimizado para carregamento imediato em desktop e mobile.",
-        "en": "## Overview\n\n**Forma Studio** explores editorial composition, refined contrast, and typographic hierarchy for a digital design studio.\n\n### Highlights\n\n- Asymmetric grid focused on imagery, negative space, and comfortable reading.\n- Restrained micro-interactions respecting `prefers-reduced-motion`.\n- Tuned for fast initial load across desktop and mobile."
+        "pt": "## Visão geral\n\nPlataforma de produtividade pessoal desenvolvida para praticar arquitetura full-stack em camadas, reunindo foco por ciclos Pomodoro e acompanhamento contínuo de hábitos em um só lugar.\n\n### Principais recursos\n\n- **Timer Pomodoro** público com intervalos configuráveis de foco e pausas, persistidos localmente.\n- **Mapa de consistência (heatmap)** no estilo gráfico de contribuições do GitHub para visualizar sequências de hábitos ao longo do tempo.\n- CRUD completo de hábitos e tarefas diárias com dashboard autenticado via **JWT**.\n- Backend em **Java / Spring Boot** com arquitetura em camadas (controllers, services, repositories e DTOs) e frontend SPA em **React + Tailwind CSS**.",
+        "en": "## Overview\n\nPersonal productivity platform built to practice layered full-stack architecture, bringing Pomodoro focus intervals and long-term habit tracking into a single workspace.\n\n### Key features\n\n- Standalone **Pomodoro timer** with customizable focus and break intervals persisted locally.\n- **Consistency heatmap** inspired by GitHub contribution graphs to visualize habit streaks over time.\n- Full CRUD for daily habits and tasks inside a **JWT**-protected dashboard.\n- Layered **Java / Spring Boot** REST API paired with a responsive **React + Tailwind CSS** frontend."
       },
-      "category": "design",
-      "client": "[EXEMPLO] Projeto fictício",
+      "category": "fullstack",
+      "client": "",
       "status": "published",
-      "technologies": ["nextjs", "tailwindcss", "motion", "figma"],
-      "images": {
-        "cover": {
-          "src": "/projects/sample-forma-studio/cover.png",
-          "alt": {
-            "pt": "Página inicial editorial do Forma Studio",
-            "en": "Editorial homepage of Forma Studio"
-          }
-        },
-        "gallery": [
-          {
-            "src": "/projects/sample-forma-studio/gallery-1.png",
-            "alt": {
-              "pt": "Grade de estudos de caso do Forma Studio",
-              "en": "Case study grid in Forma Studio"
-            }
-          }
-        ]
-      },
-      "links": [
-        {
-          "label": {
-            "pt": "Visitar site",
-            "en": "Visit site"
-          },
-          "url": "https://example.com/forma-studio"
-        }
+      "technologies": [
+        "react",
+        "tailwindcss",
+        "vite",
+        "java",
+        "spring",
+        "postgresql",
+        "rest-api"
       ],
-      "featured": true,
-      "order": 3
-    },
-    {
-      "id": "sample-taskflow",
-      "title": {
-        "pt": "Taskflow",
-        "en": "Taskflow"
-      },
-      "subtitle": {
-        "pt": "Interface minimalista de organização de tarefas e ciclos semanais com foco em velocidade e teclado",
-        "en": "Minimal task and weekly cycle workspace built for speed and keyboard-first workflows"
-      },
-      "description": {
-        "pt": "## Visão geral\n\n**Taskflow** é um ambiente de produtividade desenhado para equipes pequenas acompanharem entregas semanais sem ruído visual.\n\n### Destaques\n\n- Visualizações alternáveis entre lista compacta e quadro de ciclos.\n- Atalhos de teclado para criar, priorizar e concluir tarefas rapidamente.\n- Sincronização em tempo real com estado otimista na interface.",
-        "en": "## Overview\n\n**Taskflow** is a productivity workspace designed for small teams tracking weekly deliverables without visual noise.\n\n### Highlights\n\n- Switchable compact list and cycle board views.\n- Keyboard shortcuts to create, prioritize, and complete tasks quickly.\n- Real-time synchronization with optimistic UI updates."
-      },
-      "category": "web",
-      "client": "[EXEMPLO] Projeto fictício",
-      "status": "published",
-      "technologies": ["react", "vite", "tailwindcss", "supabase"],
       "images": {
         "cover": {
-          "src": "/projects/sample-taskflow/cover.png",
+          "src": "/projects/springboot-habit-tracker/cover.png",
           "alt": {
-            "pt": "Área de trabalho principal do gerenciador de tarefas Taskflow",
-            "en": "Main workspace of Taskflow task manager"
+            "pt": "Dashboard do HabitTracker exibindo hábitos diários e mapa de consistência",
+            "en": "HabitTracker dashboard showing daily habits and consistency heatmap"
           }
         },
         "gallery": [
           {
-            "src": "/projects/sample-taskflow/gallery-1.png",
+            "src": "/projects/springboot-habit-tracker/gallery-1.png",
             "alt": {
-              "pt": "Quadro de ciclos semanais no Taskflow",
-              "en": "Weekly cycle board in Taskflow"
+              "pt": "Tela inicial com timer Pomodoro configurável",
+              "en": "Home screen with configurable Pomodoro focus timer"
+            }
+          },
+          {
+            "src": "/projects/springboot-habit-tracker/gallery-2.png",
+            "alt": {
+              "pt": "Lista de tarefas diárias e controle de hábitos no painel autenticado",
+              "en": "Daily tasks and habit checklist in the authenticated dashboard"
             }
           }
         ]
@@ -208,18 +201,142 @@
             "pt": "Ver demonstração",
             "en": "Live demo"
           },
-          "url": "https://example.com/taskflow"
+          "url": "https://springboot-habit-tracker.vercel.app/"
         },
         {
           "label": {
             "pt": "Código-fonte",
             "en": "Source code"
           },
-          "url": "https://github.com/example/taskflow"
+          "url": "https://github.com/CristianMatos971/springboot-habit-tracker"
+        }
+      ],
+      "featured": true,
+      "order": 3
+    },
+    {
+      "id": "gd-center",
+      "title": {
+        "pt": "GD Center",
+        "en": "GD Center"
+      },
+      "subtitle": {
+        "pt": "Jogo multiplayer 3D no navegador ambientado no campus da UFGD com servidor autoritativo e WebSockets",
+        "en": "3D multiplayer browser game set on the UFGD campus with an authoritative Spring Boot server and WebSockets"
+      },
+      "description": {
+        "pt": "## Visão geral\n\nProjeto acadêmico de jogo multiplayer 3D rodando diretamente no navegador, recriando áreas do campus da Universidade Federal da Grande Dourados (UFGD) com foco em sincronização em tempo real.\n\n### Principais recursos\n\n- **Servidor autoritativo** em **Java 21 + Spring Boot** executando o loop principal a `60 Hz` e transmitindo snapshots via **WebSockets** (`20 Hz`).\n- **Física determinística compartilhada** entre backend e frontend para predição de movimento no cliente e colisão consistente.\n- Renderização 3D em **Three.js** integrada a **React** e **Zustand**, com mapa e constantes físicas carregados de uma fonte única em JSON.",
+        "en": "## Overview\n\nAcademic 3D multiplayer browser game recreating areas of the UFGD (Universidade Federal da Grande Dourados) campus with a focus on real-time networking.\n\n### Key features\n\n- **Authoritative server** in **Java 21 + Spring Boot** running a `60 Hz` game loop and broadcasting state snapshots over **WebSockets** (`20 Hz`).\n- **Deterministic shared movement physics** across server and client for responsive client-side prediction and collision handling.\n- 3D rendering in **Three.js** integrated with **React** and **Zustand**, driven by a single JSON map and physics source of truth."
+      },
+      "category": "game-dev",
+      "client": "UFGD",
+      "status": "published",
+      "technologies": [
+        "react",
+        "javascript",
+        "threejs",
+        "vite",
+        "java",
+        "spring"
+      ],
+      "images": {
+        "cover": {
+          "src": "/projects/gd-center/cover.png",
+          "alt": {
+            "pt": "Cena 3D do GD Center mostrando o ambiente do campus da UFGD no navegador",
+            "en": "3D scene of GD Center showing the UFGD campus environment in the browser"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/gd-center/gallery-1.png",
+            "alt": {
+              "pt": "Dois jogadores conectados simultaneamente no modo multiplayer",
+              "en": "Two players connected simultaneously in multiplayer mode"
+            }
+          },
+          {
+            "src": "/projects/gd-center/gallery-2.png",
+            "alt": {
+              "pt": "Modo de construção e visualização do mapa no GD Center",
+              "en": "Build mode and map visualization inside GD Center"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Código-fonte",
+            "en": "Source code"
+          },
+          "url": "https://github.com/CristianMatos971/gd-center"
+        }
+      ],
+      "featured": true,
+      "order": 4
+    },
+    {
+      "id": "laravel-chess-website",
+      "title": {
+        "pt": "Laravel Chess",
+        "en": "Laravel Chess"
+      },
+      "subtitle": {
+        "pt": "Aplicação web para criação e gerenciamento de partidas de xadrez com histórico FEN/PGN e suporte a Laravel Reverb",
+        "en": "Web application for creating and managing chess matches with FEN/PGN history and Laravel Reverb support"
+      },
+      "description": {
+        "pt": "## Visão geral\n\nProjeto de estudo em **Laravel** voltado para gerenciamento de partidas de xadrez no navegador, explorando modelagem relacional de partidas, validação de lances e base para tempo real com WebSockets.\n\n### Principais recursos\n\n- Autenticação de jogadores, criação de salas e listagem de partidas disponíveis.\n- Tabuleiro interativo no navegador com `cm-chessboard` e `chess.js`, integrado à validação em PHP.\n- Persistência do estado do tabuleiro em **FEN** e histórico completo de movimentos em **PostgreSQL**, preparado para atualização em tempo real com **Laravel Reverb**.",
+        "en": "## Overview\n\nStudy project in **Laravel** focused on browser-based chess match management, relational match modeling, move validation, and real-time WebSocket foundations.\n\n### Key features\n\n- Player authentication, match creation, and lobby listing for available games.\n- Interactive browser chessboard built with `cm-chessboard` and `chess.js`, paired with PHP move validation.\n- Board state persistence using **FEN** and full move history in **PostgreSQL**, prepared for real-time updates with **Laravel Reverb**."
+      },
+      "category": "fullstack",
+      "client": "",
+      "status": "draft",
+      "technologies": [
+        "php",
+        "laravel",
+        "tailwindcss",
+        "vite",
+        "postgresql",
+        "javascript"
+      ],
+      "images": {
+        "cover": {
+          "src": "/projects/laravel-chess-website/cover.png",
+          "alt": {
+            "pt": "Tabuleiro interativo de uma partida no Laravel Chess",
+            "en": "Interactive chessboard during a match in Laravel Chess"
+          }
+        },
+        "gallery": [
+          {
+            "src": "/projects/laravel-chess-website/gallery-1.png",
+            "alt": {
+              "pt": "Lista de partidas disponíveis e criação de nova sala no Laravel Chess",
+              "en": "Available matches lobby and new game creation in Laravel Chess"
+            }
+          },
+          {
+            "src": "/projects/laravel-chess-website/gallery-2.png",
+            "alt": {
+              "pt": "Histórico de jogadas e controles da partida no Laravel Chess",
+              "en": "Move history and match controls in Laravel Chess"
+            }
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": {
+            "pt": "Código-fonte",
+            "en": "Source code"
+          },
+          "url": "https://github.com/CristianMatos971/LaravelChessWebsite"
         }
       ],
       "featured": false,
-      "order": 4
+      "order": 5
     }
   ]
 }
