@@ -6,7 +6,7 @@ export default {
     name: 'Cristian Matos',
     monogram: 'CM',
     location: 'Dourados/MS, BR',
-    status: 'Available for new projects',
+    status: 'Web engineering & side projects',
   },
   nav: {
     home: 'Home',
@@ -61,12 +61,14 @@ export default {
       technologies: 'Technologies',
       links: 'Links',
       gallery: 'Gallery',
+      previousImage: 'Previous image',
+      nextImage: 'Next image',
     },
   },
   contact: {
     eyebrow: '03 / CONTACT',
     heading: "Let's build something together?",
-    supporting: 'Open to talking about roles, projects, or trading notes on web engineering.',
+    supporting: 'Open to talking about projects, technical ideas, or trading notes on web development.',
     channels: [
       {
         id: 'email',
@@ -97,6 +99,6 @@ export default {
   },
   title: 'Cristian Matos',
   description: 'Clear, fast, and well-crafted web systems across every layer.',
-  badge: 'Available for new projects',
+  badge: 'Web engineering & side projects',
   adminLink: 'Manage projects (Dev)',
 }

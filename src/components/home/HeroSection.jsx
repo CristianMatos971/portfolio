@@ -16,7 +16,7 @@ export function HeroSection({ brand, hero, channels, lang }) {
       }
 
   return (
-    <section id="inicio" className="scroll-mt-20 pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
+    <section id="inicio" className="scroll-mt-20 pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <motion.div {...motionProps} className="lg:col-span-8">
@@ -52,7 +52,7 @@ export function HeroSection({ brand, hero, channels, lang }) {
               </a>
             </div>
 
-            <div className="border-line/70 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-6">
+            <div className="border-line/80 mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-6">
               {githubChannel && (
                 <a
                   href={githubChannel.href}

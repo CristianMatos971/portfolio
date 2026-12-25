@@ -6,7 +6,7 @@ export default {
     name: 'Cristian Matos',
     monogram: 'CM',
     location: 'Dourados/MS, BR',
-    status: 'Disponível para novos projetos',
+    status: 'Desenvolvimento web & estudos',
   },
   nav: {
     home: 'Início',
@@ -61,12 +61,14 @@ export default {
       technologies: 'Tecnologias',
       links: 'Links',
       gallery: 'Galeria',
+      previousImage: 'Imagem anterior',
+      nextImage: 'Próxima imagem',
     },
   },
   contact: {
     eyebrow: '03 / CONTATO',
     heading: 'Vamos construir algo juntos?',
-    supporting: 'Aberto a conversar sobre vagas, projetos ou trocar ideia sobre desenvolvimento web.',
+    supporting: 'Aberto a conversar sobre projetos, ideias técnicas ou trocar experiências sobre desenvolvimento web.',
     channels: [
       {
         id: 'email',
@@ -97,6 +99,6 @@ export default {
   },
   title: 'Cristian Matos',
   description: 'Sistemas web claros, rápidos e bem construídos em todas as camadas.',
-  badge: 'Disponível para novos projetos',
+  badge: 'Desenvolvimento web & estudos',
   adminLink: 'Gerenciar projetos (Dev)',
 }

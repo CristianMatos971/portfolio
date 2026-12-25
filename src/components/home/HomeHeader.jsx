@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LanguageToggle } from '../LanguageToggle'
 import { ThemeToggle } from '../ThemeToggle'
-import { cx } from '../ui'
+import { cx, SURFACE_ACTION } from '../ui'
 
 const NAV_ITEMS = [
   { id: 'inicio', key: 'home' },
@@ -20,6 +20,10 @@ export function HomeHeader({ brand, nav }) {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 16)
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+      if (nearBottom) {
+        setActiveId('contato')
+      }
     }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -62,7 +66,7 @@ export function HomeHeader({ brand, nav }) {
       className={cx(
         'fixed inset-x-0 top-0 z-40 transition-colors duration-200',
         isScrolled || menuOpen
-          ? 'border-line/80 bg-canvas/88 border-b backdrop-blur-md'
+          ? 'border-line/80 bg-canvas/90 border-b backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -99,20 +103,14 @@ export function HomeHeader({ brand, nav }) {
 
         <div className="hidden items-center gap-2 md:flex">
           {import.meta.env.DEV && (
-            <Link
-              to="/admin"
-              className="border-line bg-surface text-muted hover:border-brand/50 hover:text-ink inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors"
-            >
+            <Link to="/admin" className={cx(SURFACE_ACTION, 'bg-surface px-2.5')}>
               <Wrench className="text-brand h-3 w-3" />
               {nav.adminDev}
             </Link>
           )}
           <ThemeToggle />
           <LanguageToggle />
-          <a
-            href="#contato"
-            className="border-line bg-surface-elevated text-ink hover:border-brand/60 hover:text-brand focus-visible:ring-brand/60 inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2"
-          >
+          <a href="#contato" className={cx(SURFACE_ACTION, 'text-ink hover:text-brand px-3 tracking-wide')}>
             {nav.cta}
           </a>
         </div>

@@ -2,20 +2,19 @@ import { X } from 'lucide-react'
 import { getTechnologyLabel } from '../../lib/projects/technologies'
 import { cx } from './styles'
 
-export function TechBadge({
-  id,
-  onRemove,
-  removeAriaLabel,
-  size = 'sm',
-  className,
-}) {
+export function TechBadge({ id, onRemove, removeAriaLabel, variant = 'default', size = 'sm', className }) {
   const label = getTechnologyLabel(id)
 
   return (
     <span
       className={cx(
-        'border-line bg-canvas text-ink inline-flex items-center gap-1 rounded border font-medium',
-        size === 'xs' ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-xs',
+        'inline-flex items-center gap-1 rounded border',
+        variant === 'subtle'
+          ? 'border-line/80 bg-surface-elevated text-muted px-2.5 py-0.5 font-mono text-[11px]'
+          : cx(
+              'border-line bg-canvas text-ink font-medium',
+              size === 'xs' ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-xs',
+            ),
         className,
       )}
     >

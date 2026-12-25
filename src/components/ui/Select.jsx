@@ -1,12 +1,6 @@
 import { CONTROL_BASE, CONTROL_INVALID, cx } from './styles'
 
-export function Select({
-  options = [],
-  invalid = false,
-  className,
-  children,
-  ...props
-}) {
+export function Select({ options = [], invalid = false, className, children, ...props }) {
   return (
     <select
       className={cx('h-9', CONTROL_BASE, invalid && CONTROL_INVALID, className)}

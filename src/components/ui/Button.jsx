@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom'
 import { BUTTON_BASE, BUTTON_SIZES, BUTTON_VARIANTS, cx } from './styles'
 
-export function Button({
-  type = 'button',
-  variant = 'secondary',
-  size = 'md',
-  className,
-  children,
-  ...props
-}) {
+export function Button({ type = 'button', variant = 'secondary', size = 'md', className, children, ...props }) {
   return (
     <button
       type={type}
@@ -25,14 +18,7 @@ export function Button({
   )
 }
 
-export function ButtonLink({
-  to,
-  variant = 'secondary',
-  size = 'md',
-  className,
-  children,
-  ...props
-}) {
+export function ButtonLink({ to, variant = 'secondary', size = 'md', className, children, ...props }) {
   return (
     <Link
       to={to}

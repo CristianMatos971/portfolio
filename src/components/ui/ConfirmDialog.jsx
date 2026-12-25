@@ -25,11 +25,7 @@ export function ConfirmDialog({
   if (!open) return null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      onClick={onCancel}
-      role="presentation"
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onCancel} role="presentation">
       <div
         role="dialog"
         aria-modal="true"
@@ -38,15 +34,10 @@ export function ConfirmDialog({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="p-5">
-          <h3
-            id="confirm-dialog-title"
-            className="text-ink text-base font-semibold"
-          >
+          <h3 id="confirm-dialog-title" className="text-ink text-base font-semibold">
             {title}
           </h3>
-          {description && (
-            <p className="text-muted mt-1.5 text-sm">{description}</p>
-          )}
+          {description && <p className="text-muted mt-1.5 text-sm">{description}</p>}
         </div>
         <div className="border-line bg-canvas/40 flex justify-end gap-2 border-t px-5 py-3">
           <Button variant="secondary" size="sm" onClick={onCancel}>

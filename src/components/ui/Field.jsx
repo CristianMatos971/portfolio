@@ -1,25 +1,12 @@
 import { cx } from './styles'
 
-export function Field({
-  label,
-  htmlFor,
-  required = false,
-  hint,
-  error,
-  warning,
-  action,
-  className,
-  children,
-}) {
+export function Field({ label, htmlFor, required = false, hint, error, warning, action, className, children }) {
   return (
     <div className={cx('space-y-1', className)}>
       {(label || action) && (
         <div className="flex items-center justify-between gap-2">
           {label && (
-            <label
-              htmlFor={htmlFor}
-              className="text-ink text-xs font-medium tracking-wide"
-            >
+            <label htmlFor={htmlFor} className="text-ink text-xs font-medium tracking-wide">
               {label}
               {required && <span className="text-danger ml-1">*</span>}
             </label>

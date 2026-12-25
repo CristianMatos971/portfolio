@@ -1,7 +1,6 @@
-import { ArrowUpRight, Image as ImageIcon, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Image as ImageIcon, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { getTechnologyLabel } from '../../lib/projects/technologies'
-import { cx } from '../ui'
+import { cx, SURFACE_ACTION, TechBadge } from '../ui'
 
 function renderInlineMarkdown(text) {
   const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
@@ -122,16 +121,26 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
     document.body.style.overflow = 'hidden'
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+      } else if (images.length > 1 && event.key === 'ArrowRight') {
+        setActiveImageIndex((prev) => (prev + 1) % images.length)
+      } else if (images.length > 1 && event.key === 'ArrowLeft') {
+        setActiveImageIndex((prev) => (prev - 1 + images.length) % images.length)
+      }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [project, onClose])
+  }, [project, onClose, images.length])
 
   if (!project) return null
+
+  const hasMultipleImages = images.length > 1
+  const goToPreviousImage = () => setActiveImageIndex((prev) => (prev - 1 + images.length) % images.length)
+  const goToNextImage = () => setActiveImageIndex((prev) => (prev + 1) % images.length)
 
   const title = project.title?.[lang] || project.title?.pt || project.id
   const subtitle = project.subtitle?.[lang] || project.subtitle?.pt || ''
@@ -152,7 +161,7 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
         className="border-line bg-surface flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="border-line bg-canvas/40 flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
+        <div className="border-line/80 bg-canvas/40 flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
               <span className="text-brand tracking-wider uppercase">{categoryLabel}</span>
@@ -181,7 +190,7 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
-                className="border-line bg-surface-elevated text-ink hover:border-brand/60 hover:text-brand hidden h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:inline-flex"
+                className={cx(SURFACE_ACTION, 'text-ink hover:text-brand hidden px-3 sm:inline-flex')}
               >
                 {link.label?.[lang] || link.label?.pt || link.url}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -191,7 +200,7 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
               type="button"
               onClick={onClose}
               aria-label={copy.close}
-              className="border-line bg-surface-elevated text-muted hover:text-ink inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors"
+              className={cx(SURFACE_ACTION, 'w-8 shrink-0 cursor-pointer')}
             >
               <X className="h-4 w-4" />
             </button>
@@ -200,21 +209,46 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
 
         <div className="grid gap-5 overflow-y-auto p-5 lg:grid-cols-12 lg:items-start lg:overflow-visible">
           <div className="space-y-3 lg:col-span-7">
-            <div className="border-line bg-canvas aspect-[16/10] max-h-[340px] w-full overflow-hidden rounded-md border">
+            <div className="border-line/80 bg-surface-elevated/60 group relative aspect-[16/9] max-h-[340px] w-full overflow-hidden rounded-md border">
               {activeImage ? (
                 <img
                   src={activeImage.src}
                   alt={activeImage.alt?.[lang] || activeImage.alt?.pt || title}
-                  className="h-full w-full object-cover"
+                  onClick={hasMultipleImages ? goToNextImage : undefined}
+                  className={cx('h-full w-full object-contain', hasMultipleImages && 'cursor-pointer')}
                 />
               ) : (
                 <div className="text-subtle flex h-full w-full items-center justify-center">
                   <ImageIcon className="h-8 w-8" />
                 </div>
               )}
+
+              {hasMultipleImages && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goToPreviousImage}
+                    aria-label={copy.previousImage}
+                    className="border-line/70 bg-canvas/65 text-ink/85 hover:bg-canvas/90 hover:text-ink focus-visible:ring-brand/60 absolute top-1/2 left-2.5 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border opacity-75 backdrop-blur-xs transition-all group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goToNextImage}
+                    aria-label={copy.nextImage}
+                    className="border-line/70 bg-canvas/65 text-ink/85 hover:bg-canvas/90 hover:text-ink focus-visible:ring-brand/60 absolute top-1/2 right-2.5 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md border opacity-75 backdrop-blur-xs transition-all group-hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  <span className="border-line/70 bg-canvas/75 text-muted pointer-events-none absolute right-2.5 bottom-2 rounded border px-1.5 py-0.5 font-mono text-[10px] backdrop-blur-xs">
+                    {activeImageIndex + 1} / {images.length}
+                  </span>
+                </>
+              )}
             </div>
 
-            {images.length > 1 && (
+            {hasMultipleImages && (
               <div className="flex flex-wrap gap-2">
                 {images.map((img, idx) => (
                   <button
@@ -222,16 +256,16 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
                     className={cx(
-                      'h-11 w-18 cursor-pointer overflow-hidden rounded border transition-all',
+                      'bg-surface-elevated/60 h-11 w-18 cursor-pointer overflow-hidden rounded border transition-all',
                       idx === activeImageIndex
                         ? 'border-brand ring-brand/40 ring-1'
-                        : 'border-line opacity-65 hover:opacity-100',
+                        : 'border-line/80 opacity-65 hover:opacity-100',
                     )}
                   >
                     <img
                       src={img.src}
                       alt={img.alt?.[lang] || img.alt?.pt || `${title} ${idx + 1}`}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </button>
                 ))}
@@ -239,16 +273,11 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
             )}
 
             {(project.technologies.length > 0 || project.client) && (
-              <div className="border-line/70 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+              <div className="border-line/80 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
                 {project.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.map((techId) => (
-                      <span
-                        key={techId}
-                        className="border-line bg-surface-elevated text-muted rounded border px-2 py-0.5 font-mono text-[11px]"
-                      >
-                        {getTechnologyLabel(techId)}
-                      </span>
+                      <TechBadge key={techId} id={techId} variant="subtle" />
                     ))}
                   </div>
                 )}
@@ -268,14 +297,14 @@ export function ProjectDetailModal({ project, lang, categoryLabel, draftLabel, f
             <SimpleMarkdown content={description} />
 
             {validLinks.length > 0 && (
-              <div className="border-line/70 flex flex-wrap gap-2 border-t pt-3 sm:hidden">
+              <div className="border-line/80 flex flex-wrap gap-2 border-t pt-3 sm:hidden">
                 {validLinks.map((link) => (
                   <a
                     key={link.url}
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-line bg-surface-elevated text-ink hover:border-brand/60 hover:text-brand inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors"
+                    className={cx(SURFACE_ACTION, 'text-ink hover:text-brand px-3')}
                   >
                     {link.label?.[lang] || link.label?.pt || link.url}
                     <ArrowUpRight className="h-3.5 w-3.5" />
