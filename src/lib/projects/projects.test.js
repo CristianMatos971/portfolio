@@ -219,7 +219,7 @@ describe('projects serialization and ordering', () => {
     )
   })
 
-  it('returns published and draft projects excluding archived, with featured first', () => {
+  it('returns published and draft projects excluding archived, ordered strictly by order regardless of featured', () => {
     const doc = {
       schemaVersion: 1,
       projects: [
@@ -234,7 +234,7 @@ describe('projects serialization and ordering', () => {
     const visible = getVisibleProjects(doc)
     assert.deepEqual(
       visible.map((p) => p.id),
-      ['pub-feat', 'draft-feat', 'regular-1', 'draft-regular'],
+      ['regular-1', 'draft-regular', 'pub-feat', 'draft-feat'],
     )
   })
 })

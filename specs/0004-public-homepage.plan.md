@@ -20,7 +20,7 @@ This plan implements [Spec 0004](0004-public-homepage.md) using the existing Rea
 
 ### 1. Project selector helper (`src/lib/projects/serialization.js`)
 
-- Export `getVisibleProjects(documentData)` (built on `parseInitialProjects`) that includes `published` and `draft` projects (excluding `archived`) and sorts `featured: true` first, then `order` ascending, then `id` ascending—directly unit-tested in `src/lib/projects/projects.test.js`.
+- Export `getVisibleProjects(documentData)` (built on `parseInitialProjects`) that includes `published` and `draft` projects (excluding `archived`) ordered strictly by `order` ascending, then `id` ascending regardless of `featured`—directly unit-tested in `src/lib/projects/projects.test.js`.
 
 ### 2. Bilingual Homepage UI Copy (`src/i18n/`)
 
@@ -32,10 +32,10 @@ This plan implements [Spec 0004](0004-public-homepage.md) using the existing Rea
 - `HomeHeader.jsx`: Fixed `h-16` header with scroll-aware background/border transition, `IntersectionObserver` active section tracking (`#inicio`, `#sobre`, `#projetos`, `#contato`), minimal `[SEU NOME]` wordmark, desktop nav, `ThemeToggle`, `LanguageToggle`, contact CTA, dev-only `Admin` link (`import.meta.env.DEV`), and accessible mobile menu drawer (`Escape` + click-to-close).
 - `HeroSection.jsx`: First-fold asymmetric editorial layout (`lg:col-span-8` copy/CTAs/social row + `lg:col-span-4` restrained SVG geometric grid & availability card), respecting `useReducedMotion()`.
 - `AboutSection.jsx`: Two-column editorial bio (`lg:col-span-7`) and grouped areas of interest/stack (`lg:col-span-5`) without fake metrics or skill bars.
-- `ProjectsSection.jsx`: Reads `src/data/projects.json` via `getVisibleProjects`, rendering alternating `lg:grid-cols-12` (`7/5`) editorial showcases with `16:10` cover frames, subtle hover zoom (`motion-reduce:group-hover:scale-100`), localized category + featured + draft badges, `getTechnologyLabel(id)` tags, explore trigger, and non-empty external links.
+- `ProjectsSection.jsx`: Reads `src/data/projects.json` via `getVisibleProjects`, rendering alternating `lg:grid-cols-12` (`7/5`) editorial showcases with `16:9` uncropped (`object-contain`) cover frames, subtle hover zoom (`motion-reduce:group-hover:scale-100`), localized category + featured + draft badges, `getTechnologyLabel(id)` tags, explore trigger, and non-empty external links.
 - `ProjectDetailModal.jsx`: Wide two-column landscape dialog (`max-w-5xl`) designed to fit a standard desktop viewport without scrolling:
   - Compact top header with category, status/featured indicators, title, external link actions, and close `X` button.
-  - Left column (`lg:col-span-7`): `16:10` active image, compact thumbnail switcher strip, and concise inline metadata (`client` + `technologies`).
+  - Left column (`lg:col-span-7`): `16:9` active image (`object-contain`), compact thumbnail switcher strip, and concise inline metadata (`client` + `technologies`).
   - Right column (`lg:col-span-5`): Lead subtitle + compact formatted Markdown description (zero-dependency renderer for `##`, `###`, `- ` lists, `**bold**`, `` `code` ``), with internal overflow fallback only if an unusually long description exceeds viewport bounds.
 - `ContactSection.jsx`: Two-column final CTA + clean list of Email, GitHub, and LinkedIn interactive links.
 - `HomeFooter.jsx`: Minimal footer with brand, module-level copyright year (`CURRENT_YEAR` for React purity), social icons, and `#inicio` back-to-top link.
@@ -50,7 +50,7 @@ This plan implements [Spec 0004](0004-public-homepage.md) using the existing Rea
 
 ## Verification & test seams
 
-- **Unit tests (`npm run test:lib`)**: Test `getVisibleProjects` (includes `published` and `draft`, excludes `archived`, places `featured: true` ahead of non-featured while preserving `order` ascending and `id` tie-breaking).
+- **Unit tests (`npm run test:lib`)**: Test `getVisibleProjects` (includes `published` and `draft`, excludes `archived`, and orders strictly by `order` ascending with `id` tie-breaking regardless of `featured`).
 - **Content & asset integrity**: Verify every entry in `src/data/projects.json` passes `validateProject` and every referenced local PNG exists under `public/`.
 - **Quality & production gating**: `npm run check`, `npm run lint`, `npm run build`, `npm run check:commits`, and verify zero `/admin` code/copy leaks into `dist/`.
 

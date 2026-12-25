@@ -85,13 +85,7 @@ export function parseInitialProjects(documentData) {
 }
 
 export function getVisibleProjects(documentData) {
-  return parseInitialProjects(documentData)
-    .filter((project) => project.status !== 'archived')
-    .sort((a, b) => {
-      if (a.featured !== b.featured) return a.featured ? -1 : 1
-      if (a.order !== b.order) return a.order - b.order
-      return a.id.localeCompare(b.id)
-    })
+  return parseInitialProjects(documentData).filter((project) => project.status !== 'archived')
 }
 
 export function serializeProjectsDocument(projects) {
